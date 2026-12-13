@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MAC lipstick market research | Ria Saxena</title>
+<meta name="description" content="Market definition, consumer analysis and competitor benchmarking for MAC lip products in the premium lipstick segment. Purdue team project.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#24161a; --bone:#f6f0ea; --lip:#a3122a; --blush:#ecd0cb; --nude:#c98f7e; --paper:#fffdfb;
+  --ink-2:#6a5a5d; --line:#e2d6d0; --pos:#257de0; --neg:#c4452f;
+  --display:"Bodoni Moda", Didot, "Bodoni 72", serif;
+  --body:"Figtree", -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bone);color:var(--ink);font:17px/1.6 var(--body)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--lip);outline-offset:3px}
+.in{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;padding-top:18px;font-size:15px}
+.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+
+.hero{padding-bottom:0}
+.mast{font-family:var(--display);font-weight:800;font-optical-sizing:auto;font-size:clamp(72px,17vw,236px);line-height:.85;letter-spacing:-.03em;margin:48px 0 0;color:var(--ink)}
+.mast span{display:block;font-weight:400;font-style:italic;font-size:.3em;letter-spacing:0;line-height:1.1;margin:.3em 0 0 .06em;color:var(--lip)}
+.swatches{display:grid;grid-template-columns:repeat(8,1fr);height:96px;margin:36px 0 0}
+.swatches i:nth-child(1){background:#f1c9c0}.swatches i:nth-child(2){background:#dba394}.swatches i:nth-child(3){background:#c98f7e}
+.swatches i:nth-child(4){background:#b5655b}.swatches i:nth-child(5){background:#c0283c}.swatches i:nth-child(6){background:#a3122a}
+.swatches i:nth-child(7){background:#7a1426}.swatches i:nth-child(8){background:#4a1420}
+.intro{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;padding:40px 0 64px;align-items:start}
+.intro p.q{font-family:var(--display);font-size:clamp(22px,2.4vw,30px);line-height:1.3;margin:0;max-width:30ch}
+.facts{font-size:15px;line-height:1.7;margin:0;color:var(--ink-2)}
+.facts b{color:var(--ink);font-weight:600}
+
+h2{font-family:var(--display);font-weight:700;font-size:clamp(36px,5vw,62px);line-height:1;letter-spacing:-.02em;margin:0 0 22px}
+h3{font-family:var(--body);font-weight:700;font-size:18px;margin:0 0 8px}
+section{padding:84px 0}
+p{max-width:66ch}
+.lead{font-size:19px;max-width:62ch}
+
+.in.kit{padding:0;width:min(1080px,calc(100% - 32px))}
+.kit{display:grid;grid-template-columns:1fr 1fr;background:var(--ink);color:var(--bone)}
+.kit .txt{padding:48px 40px}
+.kit .txt h2{color:var(--bone);font-size:clamp(30px,3.4vw,44px)}
+.kit .nums{background:var(--blush);color:var(--ink);padding:48px 40px;display:grid;grid-template-columns:1fr 1fr;gap:30px 24px;align-content:center}
+.nums b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(34px,4vw,54px);line-height:1}
+.nums span{display:block;font-size:14px;line-height:1.4;margin-top:8px;max-width:22ch}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:30px}
+.two > div{padding:34px 34px}
+.two .a{background:var(--paper)}.two .b{background:var(--blush)}
+.two ul{margin:0;padding-left:20px}.two li{margin:5px 0}
+
+/* share meters */
+.meter{margin:16px 0 18px}
+.meter .lab{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px}
+.meter .track{height:14px;background:#e9dcd7;border-radius:0 7px 7px 0;overflow:hidden}
+.meter .fill{height:100%;background:var(--lip);border-radius:0 7px 7px 0}
+
+/* competitor chart */
+.comp{background:var(--paper);padding:28px;margin-top:26px}
+.comp-grid{display:grid;grid-template-columns:200px 1fr 1fr;gap:10px 24px;align-items:center}
+.comp-grid .h{font-size:14px;color:var(--ink-2);font-weight:600}
+.comp-grid .name{font-weight:600}
+.comp-grid .name small{display:block;font-weight:400;color:var(--ink-2);font-size:14px}
+.div{position:relative;height:26px}
+.div::before{content:"";position:absolute;left:50%;top:-4px;bottom:-4px;width:1px;background:var(--ink-2)}
+.div b{position:absolute;top:4px;height:18px}
+.div b.p{left:50%;background:var(--pos);border-radius:0 4px 4px 0}
+.div b.n{right:50%;background:var(--neg);border-radius:4px 0 0 4px}
+.div em{position:absolute;top:3px;font-style:normal;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin-top:22px}
+th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{color:var(--ink-2);font-weight:600}
+.neg{color:var(--neg)}
+.small{font-size:14px;color:var(--ink-2)}
+
+.verdict{background:var(--lip);color:#fff6f3}
+.verdict h2{color:#fff}
+.verdict p{font-size:20px;line-height:1.55;max-width:58ch}
+footer{background:var(--ink);color:#d8c8c4;font-size:14px;padding:28px 0 40px}
+footer p{max-width:none;margin:0 0 8px}
+
+@media (max-width:820px){
+  .intro,.kit,.two{grid-template-columns:1fr}
+  .kit .txt,.kit .nums,.two > div{padding:30px 22px}
+  .comp-grid{grid-template-columns:1fr}
+  .comp-grid .h{display:none}
+  .swatches{height:60px}
+  section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+<header class="in hero">
+  <div class="top"><a href="/">Ria Saxena</a><a href="https://github.com/riasaxena51">GitHub</a></div>
+  <h1 class="mast">Lipstick<span>Market research for MAC lip products</span></h1>
+  <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="intro">
+    <p class="q">How big is the premium lipstick market, who buys, and how does MAC stack up against its closest rivals?</p>
+    <p class="facts"><b>Purdue University</b>, team assignment 1<br>Team of 6, market research<br>Sources: industry reports, Yahoo Finance, FRED</p>
+  </div>
+</header>
+
+<div class="in kit">
+  <div class="txt">
+    <h2>The short version</h2>
+    <p>The market MAC plays in is growing about 4.8% a year. MAC's parent company isn't: Est&eacute;e Lauder's revenue fell 9.9% since 2023 while L&rsquo;Or&eacute;al and Kos&eacute; grew. The growth is in liquid formats, matte finishes and online sales, so that's where MAC would need to win.</p>
+  </div>
+  <div class="nums">
+    <div><b>$15.2B</b><span>global lipstick market by 2034, up from $9.5B in 2024</span></div>
+    <div><b>43.4%</b><span>of the market is satin finishes, the largest in 2024</span></div>
+    <div><b>8.34%</b><span>yearly growth forecast for liquid lipsticks, the fastest format</span></div>
+    <div><b>105+</b><span>countries where MAC sells</span></div>
+  </div>
+</div>
+
+<section>
+  <div class="in">
+    <h2>Defining the market</h2>
+    <p class="lead">We focused on high-end lipstick, the premium slice of the lipstick industry where MAC competes for shoppers who want professional-quality products. The global lipstick market was worth about $9.5B in 2024 and is forecast to reach $15.2B by 2034 (Global Market Insights, 2025).</p>
+    <p>Three things drive that growth: more shoppers are willing to pay for premium, demand for organic and eco-friendly formulas is rising, and social media, beauty influencers and online shopping steer buyers to brands like MAC.</p>
+    <div class="two">
+      <div class="a"><h3>Channels</h3>MAC sells directly and through authorized retailers such as Ulta and Sephora. Direct online sales have grown since COVID.</div>
+      <div class="b"><h3>Technology</h3>Formulas are moving toward natural, eco-friendly ingredients, and AI virtual try-on lets online shoppers match shades at home.</div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--paper)">
+  <div class="in">
+    <h2>Who buys, and how they choose</h2>
+    <p class="lead">Mostly women aged 18 to 40, along with some men and nonbinary shoppers. The buyer is usually the user, but friends, partners and family often buy lipstick as a gift.</p>
+    <div class="two">
+      <div class="a" style="background:var(--bone)">
+        <h3>What decides the purchase</h3>
+        <ul><li><b>Shade range</b> to match skin tones and undertones</li><li><b>Finish</b>: matte, satin, gloss or creamy</li><li><b>Longevity</b>: how long it lasts without fading</li><li><b>Comfort</b>: moisturizing or drying</li></ul>
+      </div>
+      <div class="b">
+        <h3>Where preferences sit today</h3>
+        <div class="meter"><div class="lab"><span>Stick formats, share of market</span><b>58.95%</b></div><div class="track"><div class="fill" style="width:58.95%"></div></div></div>
+        <div class="meter"><div class="lab"><span>Satin finishes, share of market</span><b>43.4%</b></div><div class="track"><div class="fill" style="width:43.4%"></div></div></div>
+        <p style="margin:18px 0 0">But the growth is elsewhere: <b>liquid formats</b> are forecast to grow about 8.34% a year and <b>matte finishes</b> about 7.81%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="in">
+    <h2>How MAC compares with its rivals</h2>
+    <p class="lead">We compared MAC's parent company with the parents of two close competitors, using trailing-twelve-month figures from Yahoo Finance.</p>
+    <div class="comp" role="table" aria-label="Revenue growth since 2023 and EBIT margin by company">
+      <div class="comp-grid">
+        <span class="h" role="columnheader">Company</span><span class="h" role="columnheader">Revenue growth since 2023</span><span class="h" role="columnheader">EBIT margin</span>
+
+        <span class="name" role="cell">Est&eacute;e Lauder<small>MAC</small></span>
+        <span class="div" role="cell" aria-label="minus 9.9%"><b class="n" style="width:24.75%"></b><em style="right:calc(50% + 24.75% + 6px)">&minus;9.9%</em></span>
+        <span class="div" role="cell" aria-label="minus 4.8%"><b class="n" style="width:12%"></b><em style="right:calc(50% + 12% + 6px)">&minus;4.8%</em></span>
+
+        <span class="name" role="cell">L&rsquo;Or&eacute;al<small>Lanc&ocirc;me</small></span>
+        <span class="div" role="cell" aria-label="5.6%"><b class="p" style="width:14%"></b><em style="left:calc(50% + 14% + 6px)">5.6%</em></span>
+        <span class="div" role="cell" aria-label="20.3%"><b class="p" style="width:50%;border-radius:0 4px 4px 0"></b><em style="left:calc(100% - 52px);color:#fff">20.3%</em></span>
+
+        <span class="name" role="cell">Kos&eacute;<small>Tarte</small></span>
+        <span class="div" role="cell" aria-label="7.4%"><b class="p" style="width:18.5%"></b><em style="left:calc(50% + 18.5% + 6px)">7.4%</em></span>
+        <span class="div" role="cell" aria-label="5.8%"><b class="p" style="width:14.5%"></b><em style="left:calc(50% + 14.5% + 6px)">5.8%</em></span>
+      </div>
+    </div>
+    <div class="scroll"><table>
+      <thead><tr><th>Company (brand)</th><th>Revenue (TTM)</th><th>Growth since 2023</th><th>EBIT margin (TTM)</th></tr></thead>
+      <tbody>
+      <tr><td>Est&eacute;e Lauder (MAC)</td><td>$14.33B</td><td class="neg">&minus;9.9%</td><td class="neg">&minus;4.8%</td></tr>
+      <tr><td>L&rsquo;Or&eacute;al (Lanc&ocirc;me)</td><td>&euro;43.84B</td><td>5.6%</td><td>20.3%</td></tr>
+      <tr><td>Kos&eacute; (Tarte)</td><td>&yen;324.1B</td><td>7.4%</td><td>5.8%</td></tr>
+      </tbody></table></div>
+    <p class="small">Revenue is in each company's reporting currency, so compare growth and margin rather than revenue size. Bars share one scale, from &minus;20% to +20%.</p>
+    <p>MAC competes on professional quality, natural ingredients, long wear and a huge range of shades and formats, and it promotes innovation and inclusivity. Its channel edge is a distinctive in-store experience plus strong social media and influencer marketing.</p>
+  </div>
+</section>
+
+<section class="verdict">
+  <div class="in">
+    <h2>What the research says</h2>
+    <p>Category growth alone won't fix MAC's numbers. Its parent is shrinking and losing money at the operating level while its rivals grow. The growth in lipstick is in liquid formats, matte finishes and online channels, so those are where MAC would need to win.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="in">
+    <p>Sources: Global Market Insights, <em>Lipstick Market Size, Share &amp; Industry Forecast Report, 2034</em> (2025); Mordor Intelligence (finish and format shares); Yahoo Finance (Est&eacute;e Lauder, L&rsquo;Or&eacute;al, Kos&eacute;); FRED, Federal Reserve Bank of St. Louis; MAC Cosmetics product pages; Latterly, <em>MAC Cosmetics marketing mix</em>.</p>
+    <p>Student project at Purdue University. Not affiliated with or endorsed by MAC Cosmetics or The Est&eacute;e Lauder Companies.</p>
+  </div>
+</footer>
+</body>
+</html>
