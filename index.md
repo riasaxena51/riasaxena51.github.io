@@ -7,7 +7,7 @@ I turn data into decisions people can act on. I'm a Purdue computer science grad
 **Looking for:** business analyst and analytics roles, available to start January 2027
 **Based in:** Fort Lauderdale, FL
 
-[LinkedIn](https://www.linkedin.com/in/ria-saxena51) · [Email me](mailto:rxena51@google.com) · [GitHub](https://github.com/riasaxena51)
+[LinkedIn](https://www.linkedin.com/in/ria-saxena51) · [Email me](mailto:rxena51@gmail.com) · [GitHub](https://github.com/riasaxena51)
 
 ---
 
@@ -15,10 +15,25 @@ I turn data into decisions people can act on. I'm a Purdue computer science grad
 
 Each project starts with a business question and ends with a recommendation.
 
+### Glad NeutralAir: Product Strategy and Go-to-Market
+**Could Glad launch a premium, fragrance-free odor-control trash bag in Canada, and would it pay off?** Sized a $463.6M market, forecast volume with a 24-month S&OP plan, and built a four-year P&L that turns profitable in Year 2.
+*Python, Excel, FRED, Tableau · Purdue team project*
+[Read the case study](projects/clorox-glad/)
+
+### MAC Lip Products: Market Research
+**Where is the premium lipstick market growing, and how does MAC compare?** Defined the market, mapped what drives buyers, and benchmarked Estée Lauder against L'Oréal and Kosé.
+*Market research · Purdue team project*
+[Read the case study](projects/mac-lipstick/)
+
+### bid-board: Vendor Quote Comparison
+**Which vendor is really cheapest?** A tool that reads vendor quotes, ranks them with weighted scoring, and flags incomplete quotes instead of ranking them.
+*Python, JavaScript, GitHub Actions*
+[Code on GitHub](https://github.com/riasaxena51/bid-board)
+
 ### Marketing A/B Test
 **Did the ads actually cause more purchases?** Found a 43% lift in conversions and showed which days and exposure levels worked best.
 *Python, SciPy, statsmodels*
-[Read the case study](projects/ab-test) · [Code on GitHub](https://github.com/Yriasaxena51/marketing-ab-test-incrementality)
+[Code and write-up on GitHub](https://github.com/riasaxena51/ad_impact)
 
 ![Conversion rate by ads seen](images/conversion_by_ads_seen.png)
 
@@ -46,4 +61,4 @@ SQL · Python · Power BI · Tableau · A/B testing · Microsoft Fabric · AI ag
 
 ## Contact
 
-I'm open to business analyst and analytics roles starting January 2027. The best way to reach me is [LinkedIn](https://www.linkedin.com/in/ria-saxena51) or [email](mailto:rxena51@google.com).
+I'm open to business analyst and analytics roles starting January 2027. The best way to reach me is [LinkedIn](https://www.linkedin.com/in/ria-saxena51) or [email](mailto:rxena51@gmail.com).
