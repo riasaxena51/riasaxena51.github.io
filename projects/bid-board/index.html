@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>bid-board case study | Ria Saxena</title>
+<meta name="description" content="bid-board reads vendor quotes, ranks vendors with weighted scoring, and flags incomplete quotes instead of ranking them. Python and JavaScript, tested in CI.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/site.css">
+<style>
+:root{--c:#fbe38e}
+.hero{background:var(--c)}
+.big{font-family:var(--display);font-stretch:125%;font-weight:900;letter-spacing:-.04em;line-height:.85;font-size:clamp(64px,14vw,190px);margin:40px 0 0}
+.big small{display:block;font-stretch:70%;font-weight:600;letter-spacing:-.01em;font-size:max(19px,.19em);line-height:1.1;margin-top:.35em}
+.hero-row{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;padding:38px 0 56px;align-items:end}
+.hero-row p{margin:0}
+.q{font-size:clamp(20px,2.2vw,26px);line-height:1.38;max-width:32ch}
+.meta{font-size:15px;line-height:1.7}
+/* quote cards */
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.quote{background:var(--paper);padding:20px 22px;border-left:6px solid var(--ink);font-size:15px}
+.quote h3{font-size:18px}
+.quote dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:10px 0 0}
+.quote dt{color:var(--ink-2)}.quote dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.quote.flag{border-left-color:#c4452f;background:#fff4f1}
+.flagnote{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:#9b2f1f}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px;counter-reset:s}
+.step{background:var(--paper);padding:22px;counter-increment:s}
+.step::before{content:counter(s);display:block;font-family:var(--display);font-weight:900;font-size:40px;line-height:1;margin-bottom:12px;color:var(--ink)}
+.prod{background:var(--ink);color:#e9ebf4}
+.prod h2,.prod h3{color:#fff}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 30px;margin-top:24px}
+.pgrid p{margin:0;font-size:16px}
+.term{background:#111426;color:#e9ebf4;font:14px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;padding:18px 20px;overflow-x:auto;margin:22px 0 0;border-radius:6px}
+.term .c{color:#9aa1c9}
+.lim li{margin:0 0 10px}
+@media (max-width:900px){.hero-row,.quotes,.steps,.pgrid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="in">
+    <div class="top"><a href="../../">Ria Saxena</a><a href="https://github.com/riasaxena51/bid-board">Code on GitHub</a></div>
+    <h1 class="big">bid-board<small>Which vendor is really cheapest?</small></h1>
+    <div class="hero-row">
+      <p class="q">Small businesses get AI vendor quotes that all describe pricing differently. bid-board reads them, compares them on the same terms, and ranks them, without pretending a missing fee is $0.</p>
+      <div>
+        <p class="meta">Independent project, December 2026<br>Python, JavaScript, GitHub Actions</p>
+        <div class="btns"><a class="btn solid" href="https://riasaxena51.github.io/bid-board/">Try the live tool</a><a class="btn" href="https://github.com/riasaxena51/bid-board">See the code</a></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section>
+  <div class="in">
+    <h2>The problem</h2>
+    <p class="lead">One vendor quotes a big setup fee and a small monthly fee. Another skips the setup fee but charges more each month. A third leaves out a fee entirely. Comparing them by eye is slow, and the cheapest choice depends on how long you plan to stay.</p>
+    <div class="quotes" aria-label="Example of three fictional vendor quotes">
+      <div class="quote"><h3>Northwind</h3><dl><dt>Setup fee</dt><dd>Lower</dd><dt>Monthly fee</dt><dd>Higher</dd></dl></div>
+      <div class="quote"><h3>CedarML</h3><dl><dt>Setup fee</dt><dd>Higher</dd><dt>Monthly fee</dt><dd>Lower</dd></dl></div>
+      <div class="quote flag"><h3>A third vendor</h3><dl><dt>Setup fee</dt><dd>Not given</dd><dt>Monthly fee</dt><dd>Given</dd></dl><span class="flagnote">Flagged as incomplete, not ranked</span></div>
+    </div>
+    <p class="small">An illustration of the pattern in the sample data, not real prices.</p>
+    <p>On the sample data (fictional vendors), <b>Northwind is cheapest over 12 months but CedarML is cheapest over 36</b>, because ongoing fees dominate over time. The comparison window changes the answer.</p>
+  </div>
+</section>
+
+<section style="background:var(--paper)">
+  <div class="in">
+    <h2>How it works</h2>
+    <div class="steps">
+      <div class="step"><h3>Read the quotes</h3>Plain-text quotes or a CSV. It pulls out setup fee, monthly fee, timeline, contract length and support level.</div>
+      <div class="step"><h3>Total the cost</h3>Setup fee plus monthly fee times the comparison window you choose: 12, 24 or 36 months.</div>
+      <div class="step"><h3>Score and rank</h3>50% cost, 30% speed, 20% support by default. Change the weights with a flag or the sliders.</div>
+      <div class="step"><h3>Flag what's missing</h3>A missing fee marks the vendor incomplete instead of scoring it as $0, and long commitments get flagged for a human to check.</div>
+    </div>
+    <div class="term" role="img" aria-label="Command-line examples">
+      <span class="c"># compare a folder of quotes over 36 months</span><br>python compare.py quotes 36<br>
+      <span class="c"># weight speed most heavily: cost, speed, support</span><br>python compare.py quotes --weights 10,80,10<br>
+      <span class="c"># optional upload interface</span><br>streamlit run app.py
+    </div>
+  </div>
+</section>
+
+<section class="prod">
+  <div class="in">
+    <h2>Built like production software</h2>
+    <p class="lead">It's a small tool, but it's built the way a team would want to run it.</p>
+    <div class="pgrid">
+      <div><h3>Tested against hand-worked answers</h3><p>24 test cases, with expected results worked out by hand: 7 for reading quotes, 9 for scoring, 8 for CSV input.</p></div>
+      <div><h3>Python and browser can't disagree</h3><p>The Python code and the web page run the same test cases, so a change to one that breaks the other fails the build.</p></div>
+      <div><h3>Checked on every push</h3><p>GitHub Actions runs the tests on Python 3.10 to 3.13, lints with ruff, and tests the web version on Node 20.</p></div>
+      <div><h3>AI with a safety net</h3><p>An optional Claude mode reads messy free-form quotes. Its answer is checked for valid JSON, correct types and no negatives; if it fails or times out, the rule-based parser takes over.</p></div>
+      <div><h3>Bad input doesn't crash it</h3><p>A bad CSV row is reported by row number and skipped while the rest load. Clear exit codes tell a script whether the run worked.</p></div>
+      <div><h3>Three ways to use it</h3><p>A command-line tool with JSON output, an optional Streamlit app, and a no-install web version on GitHub Pages.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="in">
+    <h2>Limits</h2>
+    <ul class="lim">
+      <li>The rule-based parser knows common phrasing; unusual quotes need the AI mode.</li>
+      <li>Support scoring is a simple keyword check, and the default weights are my assumptions.</li>
+      <li>No saved history or logins; it works on the quotes you load each time. The sample quotes are made up.</li>
+    </ul>
+    <p class="small">I wrote the requirements, chose the scoring approach, and tested the output by hand; the code was written with an AI coding assistant.</p>
+    <div class="btns"><a class="btn solid" href="https://riasaxena51.github.io/bid-board/">Try the live tool</a><a class="btn" href="https://github.com/riasaxena51/bid-board">See the code on GitHub</a></div>
+  </div>
+</section>
+<footer><div class="in"><p>Sample vendors and quotes are fictional.</p></div></footer>
+</body>
+</html>

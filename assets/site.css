@@ -1,0 +1,37 @@
+/* Shared styles for Ria Saxena's portfolio (home, ad-impact, bid-board) */
+:root{
+  --bg:#fbf6ec; --paper:#ffffff; --ink:#1c2541; --ink-2:#565b78; --line:#d5d9ea;
+  --a:#2e5eaa; --a-soft:#cfe2f8; --b:#f5c542;
+  --display:"Archivo","Arial Black",sans-serif;
+  --body:"Figtree",-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--a);outline-offset:3px}
+.in{max-width:1120px;margin:0 auto;padding:0 20px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0;font-size:15px}
+.top a{text-decoration:none}.top a:hover{text-decoration:underline}
+.top nav{display:flex;gap:18px}
+h1,h2,h3{margin:0}
+h2{font-family:var(--display);font-stretch:112%;font-weight:800;letter-spacing:-.02em;line-height:1.02;font-size:clamp(32px,4.6vw,56px);margin:0 0 20px}
+h3{font-family:var(--display);font-weight:700;font-size:21px;line-height:1.2;margin:0 0 8px}
+p{max-width:68ch}
+.lead{font-size:19px;max-width:62ch}
+.small{font-size:14px;color:var(--ink-2)}
+section{padding:84px 0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-block;padding:11px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:2px solid currentColor}
+.btn.solid{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;background:var(--paper)}
+th,td{padding:10px 12px;text-align:right;white-space:nowrap;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
+thead th{background:var(--ink);color:#fff;font-weight:600}
+.muted td{color:var(--ink-2)}
+footer{padding:28px 0 44px;font-size:14px;color:var(--ink-2)}
+footer p{max-width:none;margin:0 0 6px}
+@media (max-width:820px){section{padding:60px 0}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

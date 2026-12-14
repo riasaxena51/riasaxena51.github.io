@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ria Saxena | Business and data analyst</title>
+<meta name="description" content="Ria Saxena, Purdue Computer Science graduate with an Economics minor. Case studies in market sizing, financial modeling, A/B testing and analytics tools.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Caveat:wght@500&family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#fbf6ec; --sky:#cfe2f8; --blue:#2e5eaa; --navy:#1c2541;
+  --butter:#fbe38e; --sun:#f5c542; --sand:#efe4cf; --ink:#1c2541; --ink-2:#5b6378;
+  --serif:"Instrument Serif", Georgia, serif;
+  --sans:"Figtree", -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 var(--sans)}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.in{max-width:1120px;margin:0 auto;padding:0 20px}
+.serif{font-family:var(--serif);font-weight:400}
+em{font-family:var(--serif);font-style:italic}
+
+
+/* hi hero */
+.hi{background:var(--sky);position:relative;overflow:hidden;padding:0}
+.hi .stage{position:relative;max-width:1200px;margin:0 auto;height:clamp(560px,80vh,720px)}
+.hi .sun{position:absolute;width:min(520px,46vw);aspect-ratio:1;border-radius:50%;background:var(--sun);left:50%;bottom:10%;transform:translateX(-50%)}
+.hi .me{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:80%;width:auto;max-width:none;z-index:1;filter:drop-shadow(0 10px 18px rgba(28,37,65,.18))}
+.hi h1{margin:0;font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;letter-spacing:-.015em;line-height:.9;color:var(--blue)}
+.hi h1 span{position:absolute;z-index:2;white-space:nowrap;-webkit-text-stroke:8px var(--cream);paint-order:stroke fill}
+.hi .l1{font-size:clamp(96px,13vw,176px);left:calc(50% - min(450px,38vw));top:8%}
+.hi .l2{font-size:clamp(96px,13vw,176px);left:50%;transform:translateX(-50%);top:61%;color:var(--navy)}
+.hi .hand{position:absolute;z-index:3;right:6%;top:16%;font-family:"Caveat",cursive;font-size:clamp(26px,2.6vw,34px);color:var(--navy);text-decoration:none;transform:rotate(-4deg);display:inline-flex;flex-direction:column;align-items:flex-start;gap:4px;padding:6px 8px}
+.hi .hand span{background:linear-gradient(var(--sun),var(--sun)) 0 92%/0 40% no-repeat;transition:background-size .25s ease}
+.hi .hand svg{width:150px;height:24px;margin-left:24px;transition:transform .25s ease}
+.hi .hand:hover span,.hi .hand:focus-visible span{background-size:100% 40%}
+.hi .hand:hover svg,.hi .hand:focus-visible svg{transform:translateX(12px)}
+@media (max-width:760px){
+  .hi .stage{height:600px}
+  .hi .sun{width:320px;bottom:20%}
+  .hi .me{height:72%}
+  .hi .l1{font-size:92px;left:6%;top:6%}
+  .hi .l2{font-size:80px;top:66%}
+  .hi .hand{top:7%;right:4%}
+  .hi .hand svg{width:96px}
+}
+@media (prefers-reduced-motion:reduce){.hi .hand span,.hi .hand svg{transition:none}}
+.big-intro{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.2vw,80px);line-height:1;letter-spacing:-.01em;margin:0}
+.big-intro em{color:var(--blue)}
+
+.hi .scrollcue{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 0 10px;background:rgba(28,37,65,.62);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:#fff;text-decoration:none;font-family:var(--serif);font-style:italic;font-size:21px;letter-spacing:.01em}
+.hi .scrollcue svg{width:22px;height:22px}
+.hi .scrollcue:hover span{text-decoration:underline;text-underline-offset:4px}
+
+/* nav */
+.nav{background:var(--sky);position:relative;z-index:5}
+.nav .in{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px;gap:16px}
+.logo{font-family:var(--serif);font-size:28px;line-height:.9;text-decoration:none}
+.logo i{display:block;font-size:22px;margin-left:16px}
+.nav nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+.nav nav a{text-decoration:none}.nav nav a:hover{text-decoration:underline}
+
+/* hero */
+.hero .in{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:80px}
+.kicker{font-size:13px;color:var(--ink-2);margin:0 0 16px}
+h1{font-family:var(--serif);font-weight:400;font-size:clamp(46px,6.2vw,80px);line-height:1;letter-spacing:-.01em;margin:0}
+h1 em{color:var(--blue)}
+.hero p.sub{font-size:18px;max-width:40ch;margin:22px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;border:1.5px solid var(--navy)}
+.btn.fill{background:var(--navy);color:var(--cream)}
+.btn.sun{background:var(--sun);border-color:var(--sun);color:var(--navy)}
+
+/* collage */
+.collage{position:relative;height:460px}
+.snap{position:absolute;background:#fff;padding:12px 12px 34px;box-shadow:0 10px 24px rgba(28,37,65,.16)}
+.snap figcaption{position:absolute;left:12px;bottom:9px;font-family:var(--serif);font-style:italic;font-size:17px}
+.s1{width:62%;top:20px;right:2%;transform:rotate(4deg)}
+.s2{width:54%;top:190px;left:0;transform:rotate(-5deg)}
+.note{position:absolute;top:0;left:8%;background:var(--butter);width:190px;padding:18px 18px 20px;transform:rotate(-7deg);box-shadow:0 8px 18px rgba(28,37,65,.12);font-size:14px;line-height:1.35}
+.note b{display:block;font-family:var(--serif);font-weight:400;font-size:44px;line-height:1}
+.stamp{position:absolute;right:4%;bottom:6px;width:118px;height:138px;padding:6px;transform:rotate(6deg);
+  background:radial-gradient(circle 6px,#fff 96%,transparent) -6px -6px/12px 12px;filter:drop-shadow(0 6px 10px rgba(28,37,65,.18))}
+.stamp > div.face{width:100%;height:100%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.stamp .ring{width:84px;height:84px;border:2px solid var(--blue);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:34px;color:var(--blue)}
+.stamp small{margin-top:6px;font-family:var(--serif);font-style:italic;font-size:16px;color:var(--blue)}
+
+/* ticker */
+.ticker{background:#f6b8b0;overflow:hidden;white-space:nowrap;border-top:1.5px solid var(--navy);border-bottom:1.5px solid var(--navy)}
+.ticker .track{display:inline-flex;gap:0;padding:12px 0;animation:roll 55s linear infinite}
+.ticker span{font-family:var(--serif);font-style:italic;font-size:22px;padding:0 18px}
+.ticker span::after{content:"\2726";font-style:normal;font-size:14px;margin-left:36px;vertical-align:3px}
+@keyframes roll{to{transform:translateX(-50%)}}
+
+/* work */
+section{padding:90px 0}
+h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,62px);line-height:1;text-align:center;margin:0 0 12px}
+h2 em{color:var(--blue)}
+.center{text-align:center;color:var(--ink-2);margin:0 auto 50px;max-width:52ch}
+.work{display:grid;grid-template-columns:1fr 1fr;gap:56px 44px}
+.proj{position:relative;text-decoration:none;display:block;padding-top:120px}
+.proj .pic{position:absolute;top:0;left:9%;width:70%;height:170px;overflow:hidden;background:#fff;padding:8px;box-shadow:0 8px 20px rgba(28,37,65,.14);transform:rotate(-2.5deg);z-index:1}
+.proj:nth-child(even) .pic{transform:rotate(2.5deg);left:auto;right:9%}
+.proj .pic img{width:100%;height:100%;object-fit:cover;object-position:top left}
+.paper{position:relative;z-index:2;padding:22px 24px 22px;min-height:190px}
+.paper .tab{position:absolute;top:-24px;left:0;font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:6px 6px 0 0;background:inherit}
+.paper h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05;margin:0 0 8px}
+.paper p{margin:0 0 14px;font-size:15px;max-width:42ch}
+.paper .stat{display:flex;align-items:baseline;gap:10px;font-size:13.5px}
+.paper .stat b{font-family:var(--serif);font-weight:400;font-size:36px;line-height:1}
+.paper .go{display:inline-block;margin-top:14px;font-size:14px;font-weight:600;text-decoration:underline}
+.icon{position:absolute;right:16px;top:-26px;width:58px;height:58px;z-index:3}
+.p-glad .paper{background:var(--sand)}
+.p-ad .paper{background:var(--sky)}
+.p-bid .paper{background:var(--butter)}
+.p-mac .paper{background:#f4d9d3}
+.p-senic .paper{background:#dfe8f6}
+.work>.proj:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 22px)}
+.proj:hover h3{text-decoration:underline}
+.swatch{display:grid;grid-template-columns:repeat(6,1fr);height:100%}
+.term{background:var(--navy);color:#e9ecf6;height:100%;font:12.5px/1.7 ui-monospace,Menlo,monospace;padding:14px 16px}
+.term .c{color:#9fb5dc}
+
+/* hire band */
+.band{background:var(--navy);color:var(--cream);overflow:hidden}
+.band h2{color:var(--cream)}
+.band h2 em{color:var(--butter)}
+.band .center{color:#c4cbe0}
+.notes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{padding:28px 22px 26px;min-height:200px;color:var(--navy);display:flex;flex-direction:column;justify-content:center;text-align:center;box-shadow:0 8px 18px rgba(0,0,0,.18)}
+.card p{font-family:var(--serif);font-style:italic;font-size:22px;line-height:1.2;margin:0}
+.card small{display:block;margin-top:12px;font-size:12.5px;color:var(--ink-2)}
+.card:nth-child(1){background:var(--sand);transform:rotate(-3deg)}
+.card:nth-child(2){background:var(--sky);transform:rotate(2deg) translateY(14px)}
+.card:nth-child(3){background:var(--butter);transform:rotate(-1.5deg)}
+.card:nth-child(4){background:#f4d9d3;transform:rotate(3deg) translateY(10px)}
+.band .btns{justify-content:center;margin-top:56px}
+.band .btn{border-color:var(--sky);background:var(--sky);color:var(--navy)}
+
+/* about stripes */
+.stripes{background:repeating-linear-gradient(90deg,var(--sky) 0 26px,#eaf2fc 26px 52px)}
+.scallop-wrap{max-width:740px;margin:0 auto;padding:11px;background:radial-gradient(circle 11px,#fff 96%,transparent) -11px -11px/22px 22px}
+.scallop{background:#fff;padding:44px 48px 40px}
+.scallop h2{text-align:left;font-size:44px;margin-bottom:18px}
+.scallop p{margin:0 0 14px}
+.scallop p b{font-weight:600;color:var(--blue)}
+.scallop .quote{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.25;color:var(--blue);margin:22px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
+.tools li{background:var(--cream);border:1px solid var(--sand);padding:6px 12px;border-radius:999px;font-size:13.5px}
+
+
+.stripes{padding-top:90px}
+.scallop-wrap{position:relative}
+.scallop-wrap .lean{position:absolute;right:-56px;bottom:calc(100% - 26px);width:min(320px,52vw);height:auto;z-index:2;filter:drop-shadow(0 8px 14px rgba(28,37,65,.18))}
+
+
+
+/* toolbox */
+.toolbox{background:var(--cream)}
+.eyebrow{color:var(--blue);font-weight:600;font-size:14px;letter-spacing:.22em;text-transform:uppercase;margin:0 0 10px}
+.tb-h{text-align:left;margin:0 0 36px}
+.tb-panel{background:#fff;border:1px solid var(--sand);border-radius:40px;padding:48px 52px 34px;box-shadow:0 18px 40px rgba(28,37,65,.06)}
+.tb-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:30px 16px}
+.tool{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;border-radius:20px;padding:6px 2px}
+.tool .mono{width:96px;height:96px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:30px;color:var(--navy);border:1.5px solid rgba(28,37,65,.10);transition:transform .18s ease,box-shadow .18s ease}
+.tool .nm{font-size:15.5px;color:var(--ink-2);line-height:1.25;max-width:13ch}
+.t-sky .mono{background:var(--sky)}
+.t-butter .mono{background:var(--butter)}
+.t-pink .mono{background:#f6c9c2}
+.tool:hover .mono,.tool:focus-visible .mono,.tool.on .mono{transform:translateY(-4px) rotate(-3deg);box-shadow:0 10px 18px rgba(28,37,65,.14)}
+.tool:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tool.on .nm{color:var(--navy);font-weight:600}
+.tb-note{border-top:1px solid var(--sand);margin:38px 0 0;padding-top:22px;min-height:84px;max-width:none;font-family:"Caveat",cursive;font-size:30px;line-height:1.25;color:var(--navy)}
+.tb-note b{font-family:var(--serif);font-style:italic;font-weight:400;color:var(--blue);margin-right:8px}
+@media (max-width:900px){.tb-grid{grid-template-columns:repeat(4,1fr)}.tb-panel{padding:34px 22px 26px;border-radius:28px}}
+@media (max-width:520px){.tb-grid{grid-template-columns:repeat(3,1fr);gap:22px 8px}.tool .mono{width:72px;height:72px;font-size:24px;border-radius:18px}.tool .nm{font-size:13.5px}.tb-note{font-size:25px}}
+@media (prefers-reduced-motion:reduce){.tool .mono{transition:none}}
+
+/* contact */
+.contact{text-align:center}
+.contact .btns{justify-content:center}
+.facts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;font-size:14.5px;color:var(--ink-2);margin:0 0 6px}
+footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
+
+@media (max-width:860px){
+  .hero .in,.work{grid-template-columns:1fr}
+  .work>.proj:last-child:nth-child(odd){width:auto;justify-self:stretch}
+  .collage{height:400px;margin-top:10px}
+  .notes{grid-template-columns:1fr 1fr}
+  .scallop{padding:40px 26px}
+  .nav nav{display:none}
+}
+@media (max-width:520px){.notes{grid-template-columns:1fr}.collage{height:340px}.note{width:150px}.note b{font-size:34px}.stamp{width:96px;height:112px}.scallop{padding:30px 22px}.stamp .ring{width:66px;height:66px;font-size:26px}}
+@media (prefers-reduced-motion:reduce){.ticker .track{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="in">
+  <a class="logo" href="./">Ria<i>Saxena</i></a>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#work">Work</a><a href="#toolbox">Toolbox</a><a href="#contact">Contact</a><a href="https://github.com/riasaxena51">GitHub</a></nav>
+</div></header>
+
+<main>
+<section class="hi" aria-labelledby="hi-title">
+  <div class="stage">
+    <div class="sun" aria-hidden="true"></div>
+    <img class="me" src="assets/ria-portrait.webp" alt="Ria Saxena in her Purdue graduation gown and gold stole" width="835" height="570">
+    <h1 id="hi-title"><span class="l1">Hi,</span> <span class="l2">I&rsquo;m Ria.</span></h1>
+    <a class="hand" href="#about"><span>get to know me</span><svg viewBox="0 0 150 24" aria-hidden="true"><path d="M2 14c45-6 95-6 136-2" fill="none" stroke="#1c2541" stroke-width="2.5" stroke-linecap="round"/><path d="M126 4l14 8-14 8" fill="none" stroke="#1c2541" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+    <a class="scrollcue" href="#about"><span>scroll to read more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+</section>
+
+
+<section class="stripes" id="about"><div class="in">
+  <div class="scallop-wrap"><div class="scallop">
+    <h2>About <em>me</em></h2>
+    <p>I'm a business and data analyst. I studied Computer Science with an Economics minor at Purdue, and the work I enjoy most sits where a business question meets the data that can answer it.</p>
+    <p>Most of my projects start with a decision someone has to make: will a new product pay off, did an ad campaign actually work, which vendor is really the cheapest? I size the market, build the model or run the test, and turn the result into a clear recommendation.</p>
+    <p>I'm as happy building the tool as using one, from Excel models and Power BI dashboards to Python analyses, small apps and AI agents that take repetitive work off people's plates.</p>
+    <p>And I always say what the data can't tell you, so the people deciding know how far to trust it.</p>
+    <div class="btns"><a class="btn fill" href="#work">See my work</a><a class="btn" href="mailto:rxena51@gmail.com">Email me</a></div>
+  </div></div>
+</div></section>
+<div class="ticker" aria-hidden="true"><div class="track">
+  <span>Python</span><span>SQL</span><span>JavaScript</span><span>TypeScript</span><span>C</span><span>Angular</span><span>ASP.NET</span><span>pandas</span><span>NumPy</span><span>SciPy</span><span>statsmodels</span><span>scikit-learn</span><span>PySpark</span><span>Fabric</span><span>Azure</span><span>Tableau</span><span>Excel</span><span>Streamlit</span><span>Git</span><span>ServiceNow</span>
+  <span>Python</span><span>SQL</span><span>JavaScript</span><span>TypeScript</span><span>C</span><span>Angular</span><span>ASP.NET</span><span>pandas</span><span>NumPy</span><span>SciPy</span><span>statsmodels</span><span>scikit-learn</span><span>PySpark</span><span>Fabric</span><span>Azure</span><span>Tableau</span><span>Excel</span><span>Streamlit</span><span>Git</span><span>ServiceNow</span>
+</div></div>
+
+
+
+
+<section id="work"><div class="in">
+  <h2>Selected <em>work</em></h2>
+  <p class="center">Five projects, each with the question it answered. Open one for the full case study.</p>
+  <div class="work">
+    <a class="proj p-glad" href="projects/clorox-glad/">
+      <div class="pic"><img src="projects/clorox-glad/img/sop-24-month-sheet.png" alt="Excel S&amp;OP plan from the Glad NeutralAir model" loading="lazy"></div>
+      <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 52V16a8 8 0 0 1 16 0v30a5 5 0 0 1-10 0V20" fill="none" stroke="#1c2541" stroke-width="3" stroke-linecap="round" transform="rotate(20 32 32)"/></svg>
+      <div class="paper"><span class="tab">Product strategy and P&amp;L</span>
+        <h3>Glad NeutralAir</h3><p>Could Glad launch a premium, fragrance-free odor-control trash bag in Canada, and would it pay off?</p>
+        <div class="stat"><b>$7.49M</b><span>Year 4 revenue, profitable from Year 2</span></div><span class="go">Read the case study</span></div>
+    </a>
+    <a class="proj p-ad" href="projects/ad-impact/">
+      <div class="pic"><img src="projects/ad-impact/img/lift_by_day.png" alt="Chart of conversion lift by day with confidence intervals" loading="lazy"></div>
+      <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="14" fill="#fbf6ec" stroke="#1c2541" stroke-width="3"/><path d="M37 37l14 14" stroke="#1c2541" stroke-width="5" stroke-linecap="round"/></svg>
+      <div class="paper"><span class="tab">A/B testing and statistics</span>
+        <h3>Ad Impact</h3><p>Did the ads actually cause more purchases, or would those people have bought anyway?</p>
+        <div class="stat"><b>+43%</b><span>conversion vs a PSA control, 588K users</span></div><span class="go">Read the case study</span></div>
+    </a>
+    <a class="proj p-bid" href="projects/bid-board/">
+      <div class="pic"><div class="term"><span class="c"># compare quotes over 12 or 36 months</span><br>python compare.py quotes 12<br>python compare.py quotes 36</div></div>
+      <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 30c-8-10-20-12-20-4s12 8 20 4c8 4 20 4 20-4s-12-6-20 4zM32 30l-8 18M32 30l8 18" fill="#fbf6ec" stroke="#1c2541" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
+      <div class="paper"><span class="tab">Analytics tool</span>
+        <h3>bid-board</h3><p>Which vendor is really cheapest once setup fees, monthly fees and contract length are counted?</p>
+        <div class="stat"><b>24</b><span>hand-checked tests run on every push</span></div><span class="go">Read the case study</span></div>
+    </a>
+    <a class="proj p-mac" href="projects/mac-lipstick/">
+      <div class="pic"><div class="swatch"><i style="background:#f1c9c0"></i><i style="background:#c98f7e"></i><i style="background:#b5655b"></i><i style="background:#c0283c"></i><i style="background:#a3122a"></i><i style="background:#4a1420"></i></div></div>
+      <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="30" width="20" height="24" rx="2" fill="#fbf6ec" stroke="#1c2541" stroke-width="3"/><path d="M25 30V18l14-8v20" fill="#a3122a" stroke="#1c2541" stroke-width="3" stroke-linejoin="round"/></svg>
+      <div class="paper"><span class="tab">Market research</span>
+        <h3>MAC lip products</h3><p>Where is the premium lipstick market growing, and how does MAC compare with its rivals?</p>
+        <div class="stat"><b>&minus;9.9%</b><span>revenue change at MAC's parent since 2023</span></div><span class="go">Read the case study</span></div>
+    </a>
+    <a class="proj p-senic" href="https://riasaxena51.github.io/senic-hospital-analysis/">
+      <div class="pic"><img src="assets/senic-scatter.webp" alt="Scatter plots of hospital length of stay against hospital characteristics" loading="lazy"></div>
+      <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="14" width="36" height="36" rx="6" fill="#fbf6ec" stroke="#1c2541" stroke-width="3"/><path d="M32 22v20M22 32h20" stroke="#2e5eaa" stroke-width="5" stroke-linecap="round"/></svg>
+      <div class="paper"><span class="tab">Regression and ANOVA</span>
+        <h3>SENIC hospitals</h3><p>Which hospital characteristics go with longer patient stays, across 113 U.S. hospitals?</p>
+        <div class="stat"><b>58%</b><span>of the variation in length of stay explained</span></div><span class="go">Explore the analysis</span></div>
+    </a>
+  </div>
+</div></section>
+<section class="toolbox" id="toolbox"><div class="in">
+  <p class="eyebrow">Toolbox</p>
+  <h2 class="tb-h">What I <em>use</em>, and for what</h2>
+  <div class="tb-panel">
+    <div class="tb-grid"><button type="button" class="tool t-sky" data-use="Ad Impact (the A/B test statistics), the Dance Trend Predictor model, and bid-board&#x27;s quote reader and scoring."><span class="mono">Py</span><span class="nm">Python</span></button><button type="button" class="tool t-butter" data-use="The data model behind METransport at MetLife: 4 related tables and joins tracking who booked, which route and which driver."><span class="mono">SQL</span><span class="nm">SQL</span></button><button type="button" class="tool t-pink" data-use="Cleaning and shaping data for the A/B test and the machine-learning projects."><span class="mono">Np</span><span class="nm">NumPy and pandas</span></button><button type="button" class="tool t-butter" data-use="bid-board&#x27;s no-install web version, tested against the same cases as the Python code."><span class="mono">JS</span><span class="nm">JavaScript</span></button><button type="button" class="tool t-sky" data-use="The front end of METransport, MetLife&#x27;s internal booking system, with dashboards for 3 user roles."><span class="mono">Ng</span><span class="nm">Angular</span></button><button type="button" class="tool t-pink" data-use="Building a Unix shell and a C compiler from scratch at Purdue."><span class="mono">C</span><span class="nm">C</span></button><button type="button" class="tool t-sky" data-use="Transforming data in Microsoft Fabric for the Bronze, Silver and Gold layers of my pricing and weather pipeline."><span class="mono">Ps</span><span class="nm">PySpark</span></button><button type="button" class="tool t-butter" data-use="A pricing and weather pipeline with REST API ingestion, plus Fabric training at GyanSys."><span class="mono">Fb</span><span class="nm">Microsoft Fabric</span></button><button type="button" class="tool t-pink" data-use="KPI reports from the Fabric pipeline, the Dance Trend dashboard, and a Power BI migration proposal at GyanSys."><span class="mono">BI</span><span class="nm">Power BI</span></button><button type="button" class="tool t-sky" data-use="Charts and dashboards for my strategy and market-sizing class projects."><span class="mono">Tb</span><span class="nm">Tableau</span></button><button type="button" class="tool t-butter" data-use="The Glad NeutralAir model: market sizing, a 24-month S&amp;OP plan and a four-year P&amp;L. Also VBA macros."><span class="mono">Xl</span><span class="nm">Excel</span></button><button type="button" class="tool t-pink" data-use="The Dance Trend Predictor app and bid-board&#x27;s optional upload screen."><span class="mono">St</span><span class="nm">Streamlit</span></button><button type="button" class="tool t-butter" data-use="AI-assisted coding for pre-sales and delivery work at GyanSys, and for my own analysis projects."><span class="mono">Cc</span><span class="nm">Claude Code</span></button><button type="button" class="tool t-sky" data-use="AI-assisted coding at GyanSys alongside Claude Code."><span class="mono">Cu</span><span class="nm">Cursor</span></button><button type="button" class="tool t-pink" data-use="Version control, GitHub Actions that test my code on every push, and this website on GitHub Pages."><span class="mono">Gh</span><span class="nm">Git and GitHub</span></button><button type="button" class="tool t-sky" data-use="Building a working AI agent in 2 days for ~2,000 monthly SAP IT tickets at GyanSys."><span class="mono">Jo</span><span class="nm">SAP Joule Studio</span></button><button type="button" class="tool t-butter" data-use="The live integration that let my SAP Joule agent read and update IT tickets."><span class="mono">Sn</span><span class="nm">ServiceNow API</span></button><button type="button" class="tool t-pink" data-use="Microsoft Certified: Azure Data Fundamentals (DP-900)."><span class="mono">Az</span><span class="nm">Azure</span></button></div>
+    <p class="tb-note" aria-live="polite"><span class="tb-default">hover or tap a tool to see what I used it for</span></p>
+  </div>
+</div></section>
+
+
+<section class="band"><div class="in">
+  <h2>You might need me <em>if your team...</em></h2>
+  <p class="center">What I bring, and the project that shows it.</p>
+  <div class="notes">
+    <div class="card"><p>"has a spreadsheet but needs a decision"</p><small>Glad NeutralAir P&amp;L</small></div>
+    <div class="card"><p>"wants to know if it worked, not just that sales went up"</p><small>Ad Impact</small></div>
+    <div class="card"><p>"compares vendors by eye and hopes for the best"</p><small>bid-board</small></div>
+    <div class="card"><p>"needs to size a market before it commits"</p><small>Glad and MAC research</small></div>
+  </div>
+  <div class="btns"><a class="btn" href="#contact">Let's talk</a></div>
+</div></section>
+
+
+
+<section class="contact" id="contact"><div class="in">
+  <h2>Let's <em>talk</em></h2>
+  <p class="facts"><span>Open to business analyst and analytics roles</span><span>Starting January 2027</span><span>Based in Indianapolis, IN</span></p>
+  <div class="btns"><a class="btn sun" href="mailto:rxena51@gmail.com">Email me</a><a class="btn fill" href="https://www.linkedin.com/in/ria-saxena51">LinkedIn</a><a class="btn" href="https://github.com/riasaxena51">GitHub</a></div>
+</div></section>
+</main>
+<footer>&copy; 2026 Ria Saxena</footer>
+<script>
+(function(){
+  var note=document.querySelector('.tb-note'),def=note.innerHTML,tools=document.querySelectorAll('.tool'),pinned=null;
+  function show(t){tools.forEach(function(x){x.classList.toggle('on',x===t)});
+    note.textContent='';var b=document.createElement('b');b.textContent=t.querySelector('.nm').textContent+':';note.appendChild(b);note.appendChild(document.createTextNode(t.dataset.use));}
+  function reset(){if(pinned){show(pinned);return;}tools.forEach(function(x){x.classList.remove('on')});note.innerHTML=def;}
+  tools.forEach(function(t){
+    t.addEventListener('mouseenter',function(){show(t)});
+    t.addEventListener('mouseleave',reset);
+    t.addEventListener('focus',function(){show(t)});
+    t.addEventListener('click',function(){pinned=(pinned===t)?null:t;if(pinned)show(t);else reset();});
+  });
+})();
+</script>
+</body>
+</html>
