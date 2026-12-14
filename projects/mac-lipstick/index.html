@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MAC lipstick market research | Ria Saxena</title>
-<meta name="description" content="Market definition, consumer analysis and competitor benchmarking for MAC lip products in the premium lipstick segment. Purdue team project.">
+<title>MAC lipstick market research and expansion | Ria Saxena</title>
+<meta name="description" content="Market definition, consumer analysis and competitor benchmarking for MAC lip products in the premium lipstick segment. Purdue team project, plus an independent convenience-retail entry analysis with SQL on SEC filings and a scenario model.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -94,6 +94,33 @@ footer p{max-width:none;margin:0 0 8px}
   .swatches{height:60px}
   section{padding:60px 0}
 }
+
+.p2head{background:var(--ink);color:var(--bone)}
+.p2head h2{color:var(--bone)}
+.tag{font-size:14px;font-weight:600;color:var(--blush);margin:0 0 14px}
+.facts2{font-size:15px;line-height:1.7;color:#d8c8c4;margin:18px 0 0}.facts2 b{color:var(--bone)}
+.dl{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.dl a{display:inline-block;padding:10px 18px;border:1.5px solid var(--bone);border-radius:999px;text-decoration:none;font-weight:600;font-size:15px}
+.dl a:first-child{background:var(--bone);color:var(--ink)}
+.chain2{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;margin:26px 0 14px;background:var(--line)}
+.chain2 div{background:var(--paper);padding:22px 20px}
+.chain2 b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(28px,3vw,40px);line-height:1}
+.chain2 span{display:block;font-size:14px;line-height:1.4;margin-top:8px}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:26px 0 22px;background:var(--line)}
+.three > div{background:var(--bone);padding:24px 22px;font-size:15.5px}
+.sub2{display:block;font-size:13px;color:var(--ink-2)}
+td .sub2{white-space:normal}
+pre.code{font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre;overflow-x:auto;background:var(--ink);color:#f1e4df;padding:16px;margin:0;max-height:360px}
+.two > div{min-width:0}
+.two.stack{grid-template-columns:1fr}
+pre.code{max-width:100%}
+.sm{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
+.smc{background:var(--bone);padding:20px 18px}
+.smc h3{margin-bottom:12px}
+.smc .yr{display:block;font-size:13px;color:var(--ink-2);margin-top:8px}
+.smc .div{display:block;height:24px;margin:2px 0 4px}
+.smc .div em{white-space:nowrap}
+@media (max-width:820px){.chain2,.three,.sm{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -103,7 +130,7 @@ footer p{max-width:none;margin:0 0 8px}
   <div class="swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="intro">
     <p class="q">How big is the premium lipstick market, who buys, and how does MAC stack up against its closest rivals?</p>
-    <p class="facts"><b>Purdue University</b>, team assignment 1<br>Team of 6, market research<br>Sources: industry reports, Yahoo Finance, FRED</p>
+    <p class="facts"><b>Purdue University</b>, team assignment 1 (Part 1)<br>Plus an independent follow-up on convenience retail (<a href="#part2">Part 2</a>)<br>Team of 6, market research<br>Sources: industry reports, Yahoo Finance, FRED</p>
   </div>
 </header>
 
@@ -191,10 +218,115 @@ footer p{max-width:none;margin:0 0 8px}
   </div>
 </section>
 
+
+<section class="p2head" id="part2">
+  <div class="in">
+    <p class="tag">Part 2 &middot; independent follow-up, December 2026</p>
+    <h2>Should MAC sell in convenience stores?</h2>
+    <p class="lead">After the class project I took the research one step further and assessed whether MAC should enter convenience retail. I sized the channel, matched it to MAC&rsquo;s buyers, benchmarked real company financials pulled from SEC filings with SQL, and built a three-year scenario model in Excel.</p>
+    <p class="facts2"><b>My part:</b> all of Part 2, on my own<br>Python, SQL (DuckDB), Excel<br>Sources: SEC 10-K filings, NACS, Circana, MAC</p>
+    <div class="dl"><a href="part2/MAC_Convenience_Entry_Model.xlsx">Download the Excel model</a><a href="part2/sql/03_latest_benchmark.sql">See the SQL</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="in">
+    <h2>How big is the channel?</h2>
+    <p class="lead">Convenience stores are a huge channel overall, but health and beauty is a small corner of it, and lipstick is a small corner of that.</p>
+    <div class="chain2" role="list">
+      <div role="listitem"><b>151,975</b><span>U.S. convenience stores at the end of 2025</span></div>
+      <div role="listitem"><b>$341.2B</b><span>in-store sales in 2025, not counting fuel</span></div>
+      <div role="listitem"><b>under 2%</b><span>of in-store sales come from health and beauty, roughly $3B to $7B</span></div>
+      <div role="listitem"><b>$20,358</b><span>average health and beauty sales per store per year</span></div>
+    </div>
+    <p class="small">Store count and in-store sales: NACS/NIQ (2026 releases). Health and beauty share: NACS, via CStore Decisions. Per-store figure: NACS State of the Industry, 2020 data. Multiplying the per-store figure by the store count gives about $3.1B, which matches the low end of the range.</p>
+    <p>For comparison, U.S. prestige beauty sold $33.9B in 2024, and lip was the fastest-growing prestige makeup segment, up 19% (Circana). The demand for premium lipstick is real, but it lives in Ulta, Sephora, department stores and online, not at the gas station counter.</p>
+  </div>
+</section>
+
+<section style="background:var(--paper)">
+  <div class="in">
+    <h2>Who would buy it there?</h2>
+    <p class="lead">Part 1 found MAC&rsquo;s buyers are mostly women 18 to 40 who choose on shade range, finish and wear. Three convenience-store segments could overlap with them:</p>
+    <div class="three">
+      <div><h3>Urban commuters</h3>Grab-and-go shoppers in city-center stores who need a quick touch-up. The best fit, but a small share of stores.</div>
+      <div><h3>Travelers</h3>Airport and travel-plaza shoppers who forgot something. Willing to pay more, and travel retail already sells beauty.</div>
+      <div><h3>Last-minute gift buyers</h3>Friends and partners buying on the way to an event. Part 1 found lipstick is often bought as a gift.</div>
+    </div>
+    <p>The mismatch: MAC&rsquo;s buyers want to test shades and see the full range, and a convenience counter can hold only a few. That limits how much any store can sell.</p>
+  </div>
+</section>
+
+<section>
+  <div class="in">
+    <h2>What the financials say</h2>
+    <p class="lead">I pulled every company&rsquo;s annual 10-K figures from the SEC&rsquo;s XBRL data, loaded them into DuckDB, and wrote SQL to clean, de-duplicate and compare them. Latest fiscal year for each company:</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Company</th><th>Revenue</th><th>3-yr revenue growth / yr</th><th>Gross margin</th><th>Operating margin</th><th>Advertising % of sales</th></tr></thead>
+      <tbody><tr><td>Target<span class="sub2">Mass retailer</span></td><td>$104.78B</td><td class="neg">-1.3%</td><td>27.9%</td><td>4.9%</td><td>1.4%</td></tr><tr><td>Estée Lauder<span class="sub2">MAC’s parent, prestige</span></td><td>$15.05B</td><td class="neg">-1.8%</td><td>75.5%</td><td>5.2%</td><td>–</td></tr><tr><td>Ulta Beauty<span class="sub2">Beauty retailer</span></td><td>$12.39B</td><td>6.7%</td><td>39.1%</td><td>12.4%</td><td>4.0%</td></tr><tr><td>Coty<span class="sub2">Mass and prestige</span></td><td>$5.81B</td><td>1.5%</td><td>62.9%</td><td class="neg">-1.4%</td><td>27.7%</td></tr><tr><td>e.l.f. Beauty<span class="sub2">Mass-price makeup</span></td><td>$1.64B</td><td>41.4%</td><td>70.7%</td><td>4.5%</td><td>22.1%</td></tr></tbody></table></div>
+    <p class="small">Fiscal years end in different months (Estée Lauder and Coty in June, e.l.f. in March, Ulta and Target in late January). Estée Lauder doesn&rsquo;t report advertising as a separate line, so it shows a dash.</p>
+    <div class="two stack">
+      <div class="a"><h3>What stands out</h3><ul>
+        <li>Estée Lauder still earns a 75.5% gross margin, but its revenue has shrunk 1.8% a year over three years and its operating margin is 5.2%. Its latest year did grow 5.0%, an improvement on the decline Part 1 found.</li>
+        <li>e.l.f. sells at mass prices yet earns a 70.7% gross margin and has grown 41.4% a year, while spending 22.1% of sales on advertising. Cheap doesn&rsquo;t have to mean low margin, but it takes heavy marketing.</li>
+        <li>Retailers like Target and Ulta keep 28% to 39% gross margins. Convenience stores keep about 52% on health and beauty, so MAC would receive less than half of each $25 sale.</li>
+      </ul></div>
+      <div class="b"><h3>The query behind the table</h3><pre class="code">-- Latest fiscal year per company plus 3-year revenue CAGR: the benchmark table on the case study.
+WITH latest AS (
+    SELECT ticker, MAX(fiscal_year_end) AS fy FROM company_metrics WHERE revenue_musd IS NOT NULL GROUP BY ticker
+),
+base AS (
+    SELECT m.ticker, m.revenue_musd AS rev_3y_ago
+    FROM company_metrics m JOIN latest l ON m.ticker = l.ticker AND m.fiscal_year_end = l.fy - 3
+)
+SELECT m.ticker, m.company, m.fiscal_year_end AS latest_fy, m.revenue_musd,
+       m.revenue_growth_pct, m.gross_margin_pct, m.operating_margin_pct, m.sga_pct, m.advertising_pct,
+       ROUND(100 * (POWER(m.revenue_musd / b.rev_3y_ago, 1.0 / 3) - 1), 1) AS revenue_cagr_3y_pct
+FROM company_metrics m
+JOIN latest l ON m.ticker = l.ticker AND m.fiscal_year_end = l.fy
+LEFT JOIN base b ON b.ticker = m.ticker
+ORDER BY m.revenue_musd DESC;</pre></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:var(--paper)">
+  <div class="in">
+    <h2>The three-year model</h2>
+    <p class="lead">Three scenarios, from a cautious 500-store pilot to 3,000 stores selling 1.5 lipsticks a week each. Every assumption is in the spreadsheet with its source, or marked as my assumption where no public number exists.</p>
+    <div class="scroll"><table>
+      <thead><tr><th>Scenario</th><th>Year 1 sales</th><th>Year 2 sales</th><th>Year 3 sales</th><th>Year 2 growth</th><th>Year 1 contribution</th><th>3-year contribution</th></tr></thead>
+      <tbody><tr><td>Low</td><td>$94K</td><td>$133K</td><td>$156K</td><td>42%</td><td class="neg">−$177K</td><td class="neg">−$105K</td></tr><tr><td>Base</td><td>$655K</td><td>$1.26M</td><td>$1.87M</td><td>93%</td><td class="neg">−$218K</td><td>$442K</td></tr><tr><td>High</td><td>$2.25M</td><td>$5.34M</td><td>$8.42M</td><td>138%</td><td>$282K</td><td>$5.10M</td></tr></tbody></table></div>
+    <p class="small">Sales are MAC&rsquo;s net sales after the store&rsquo;s 52% margin. Contribution is gross profit on sales that wouldn&rsquo;t have happened anyway, minus advertising and display fixtures. Year 1 is the launch year, so there&rsquo;s no prior-year growth to report.</p>
+    <div class="sm">
+      <div class="smc"><h3>Low</h3><span class="yr">Year 1</span><span class="div" aria-label="Year 1 contribution −$177K"><b class="n" style="width:2.15%"></b><em style="right:calc(50% + 2.15% + 6px)">−$177K</em></span><span class="yr">Year 2</span><span class="div" aria-label="Year 2 contribution $33K"><b class="p" style="width:0.40%"></b><em style="left:calc(50% + 0.40% + 6px)">$33K</em></span><span class="yr">Year 3</span><span class="div" aria-label="Year 3 contribution $39K"><b class="p" style="width:0.47%"></b><em style="left:calc(50% + 0.47% + 6px)">$39K</em></span></div>
+      <div class="smc"><h3>Base</h3><span class="yr">Year 1</span><span class="div" aria-label="Year 1 contribution −$218K"><b class="n" style="width:2.65%"></b><em style="right:calc(50% + 2.65% + 6px)">−$218K</em></span><span class="yr">Year 2</span><span class="div" aria-label="Year 2 contribution $222K"><b class="p" style="width:2.71%"></b><em style="left:calc(50% + 2.71% + 6px)">$222K</em></span><span class="yr">Year 3</span><span class="div" aria-label="Year 3 contribution $438K"><b class="p" style="width:5.33%"></b><em style="left:calc(50% + 5.33% + 6px)">$438K</em></span></div>
+      <div class="smc"><h3>High</h3><span class="yr">Year 1</span><span class="div" aria-label="Year 1 contribution $282K"><b class="p" style="width:3.44%"></b><em style="left:calc(50% + 3.44% + 6px)">$282K</em></span><span class="yr">Year 2</span><span class="div" aria-label="Year 2 contribution $1.70M"><b class="p" style="width:20.72%"></b><em style="left:calc(50% + 20.72% + 6px)">$1.70M</em></span><span class="yr">Year 3</span><span class="div" aria-label="Year 3 contribution $3.12M"><b class="p" style="width:38.00%"></b><em style="left:calc(50% + 38.00% + 6px)">$3.12M</em></span></div>
+    </div>
+    <p class="small">Channel contribution by year. All three charts share one scale, centered on zero.</p>
+    <div class="two">
+      <div class="a" style="background:var(--bone)"><h3>What drives the result</h3><ul>
+        <li><b>Sales per store</b> matter most. The base case assumes one lipstick per store per week, which would already be about 6% of an average store&rsquo;s entire health and beauty sales.</li>
+        <li><b>Display costs</b> push Year 1 into a loss in the low and base cases. At one lipstick a week, a store takes about 1.4 years to pay back a $300 display.</li>
+      </ul></div>
+      <div class="b"><h3>How big is the prize?</h3>Even the high case reaches about $8.42M of sales in Year 3. That&rsquo;s under 0.1% of Estée Lauder&rsquo;s $15.0B in annual sales, and the base case is about 0.01%.</div>
+    </div>
+  </div>
+</section>
+
+<section class="verdict">
+  <div class="in">
+    <h2>My recommendation</h2>
+    <p>Don&rsquo;t roll MAC out across convenience stores. The money is small next to Estée Lauder&rsquo;s size, the base case only pays back in Year 2, and a $25 prestige lipstick next to gas-station sundries works against the brand image that justifies its price.</p>
+    <p>If MAC wants to test the idea, run a small pilot in airport and city-center stores, where travelers and commuters overlap with its buyers. Set a clear go/no-go bar: at least one lipstick per store per week by month six. A cheaper mini format would be worth testing at the same time.</p>
+  </div>
+</section>
+
 <footer>
   <div class="in">
     <p>Sources: Global Market Insights, <em>Lipstick Market Size, Share &amp; Industry Forecast Report, 2034</em> (2025); Mordor Intelligence (finish and format shares); Yahoo Finance (Est&eacute;e Lauder, L&rsquo;Or&eacute;al, Kos&eacute;); FRED, Federal Reserve Bank of St. Louis; MAC Cosmetics product pages; Latterly, <em>MAC Cosmetics marketing mix</em>.</p>
-    <p>Student project at Purdue University. Not affiliated with or endorsed by MAC Cosmetics or The Est&eacute;e Lauder Companies.</p>
+    <p>Part 2 sources: SEC EDGAR XBRL company facts (Estée Lauder, Ulta Beauty, e.l.f. Beauty, Coty, Target 10-K filings); NACS/NIQ, U.S. convenience store count and 2025 in-store sales (2026); NACS via CStore Decisions and C-Store News (health and beauty share and margin); NACS State of the Industry via NACS Daily (Aug 2021); Circana, U.S. prestige beauty 2024 (Feb 2025); maccosmetics.com (price, Dec 2026).</p>
+    <p>Part 1 is a student project at Purdue University; Part 2 is my own follow-up. Not affiliated with or endorsed by MAC Cosmetics or The Est&eacute;e Lauder Companies.</p>
   </div>
 </footer>
 </body>
