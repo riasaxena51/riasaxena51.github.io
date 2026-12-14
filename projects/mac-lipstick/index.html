@@ -114,6 +114,8 @@ pre.code{font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre;o
 .two > div{min-width:0}
 .two.stack{grid-template-columns:1fr}
 pre.code{max-width:100%}
+.tab-embed{background:var(--paper);padding:26px 24px 22px;margin-top:30px}
+.tab-embed h3{margin-bottom:6px}
 .sm{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
 .smc{background:var(--bone);padding:20px 18px}
 .smc h3{margin-bottom:12px}
@@ -238,8 +240,8 @@ h2[id]{scroll-margin-top:72px}
     <p class="tag">Part 2 &middot; independent follow-up, December 2026</p>
     <h2 id="part-2">Should MAC sell in convenience stores?</h2>
     <p class="lead">After the class project I took the research one step further and assessed whether MAC should enter convenience retail. I sized the channel, matched it to MAC&rsquo;s buyers, benchmarked real company financials pulled from SEC filings with SQL, and built a three-year scenario model in Excel.</p>
-    <p class="facts2"><b>My part:</b> all of Part 2, on my own<br>Python, SQL (DuckDB), Excel<br>Sources: SEC 10-K filings, NACS, Circana, MAC</p>
-    <div class="dl"><a href="part2/MAC_Convenience_Entry_Model.xlsx">Download the Excel model</a><a href="part2/sql/03_latest_benchmark.sql">See the SQL</a></div>
+    <p class="facts2"><b>My part:</b> all of Part 2, on my own<br>Python, SQL (DuckDB), Excel, Tableau<br>Sources: SEC 10-K filings, NACS, Circana, MAC</p>
+    <div class="dl"><a href="part2/MAC_Convenience_Entry_Model.xlsx">Download the Excel model</a><a href="part2/sql/03_latest_benchmark.sql">See the SQL</a><a href="https://public.tableau.com/views/MACPart2Beautycompanybenchmark/Dashboard1">Tableau dashboard</a></div>
   </div>
 </section>
 
@@ -300,6 +302,17 @@ FROM company_metrics m
 JOIN latest l ON m.ticker = l.ticker AND m.fiscal_year_end = l.fy
 LEFT JOIN base b ON b.ticker = m.ticker
 ORDER BY m.revenue_musd DESC;</pre></div>
+    </div>
+  
+    <div class="tab-embed">
+      <h3>Explore it yourself</h3>
+      <p class="small" style="margin-top:0">The same SEC data as an interactive Tableau dashboard. Hover over any line or bar for the exact figures. <a href="https://public.tableau.com/views/MACPart2Beautycompanybenchmark/Dashboard1">Open it full screen on Tableau Public</a>.</p>
+      <div class='tableauPlaceholder' id='vizMACPart2' style='position: relative'><noscript><a href='https://public.tableau.com/views/MACPart2Beautycompanybenchmark/Dashboard1'><img alt='Beauty company benchmark dashboard' src='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;MA&#47;MACPart2Beautycompanybenchmark&#47;Dashboard1&#47;1_rss.png' style='border: none;max-width:100%' /></a></noscript><object class='tableauViz' style='display:none;'><param name='host_url' value='https%3A%2F%2Fpublic.tableau.com%2F' /><param name='embed_code_version' value='3' /><param name='site_root' value='' /><param name='name' value='MACPart2Beautycompanybenchmark&#47;Dashboard1' /><param name='tabs' value='no' /><param name='toolbar' value='yes' /><param name='static_image' value='https:&#47;&#47;public.tableau.com&#47;static&#47;images&#47;MA&#47;MACPart2Beautycompanybenchmark&#47;Dashboard1&#47;1.png' /><param name='animate_transition' value='yes' /><param name='display_static_image' value='yes' /><param name='display_spinner' value='yes' /><param name='display_overlay' value='yes' /><param name='display_count' value='no' /><param name='language' value='en-US' /></object></div>
+      <script>
+        (function(){var div=document.getElementById('vizMACPart2');var viz=div.getElementsByTagName('object')[0];
+        var w=div.offsetWidth;viz.style.width='100%';viz.style.height=(w>500?Math.round(w*0.75):1127)+'px';
+        var sc=document.createElement('script');sc.src='https://public.tableau.com/javascripts/api/viz_v1.js';viz.parentNode.insertBefore(sc,viz);})();
+      </script>
     </div>
   </div>
 </section>
