@@ -37,6 +37,18 @@
 .term .c{color:#9aa1c9}
 .lim li{margin:0 0 10px}
 @media (max-width:900px){.hero-row,.quotes,.steps,.pgrid{grid-template-columns:1fr}}
+
+/* in-page section legend */
+.toc{position:sticky;top:0;z-index:30;background:var(--paper,#fff);border-bottom:1px solid rgba(0,0,0,.12);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.toc .row{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.toc .row::-webkit-scrollbar{display:none}
+.toc a{display:inline-block;padding:13px 10px;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink,#1c2541);opacity:.62;border-bottom:3px solid transparent}
+.toc a:hover{opacity:1}
+.toc a.on{opacity:1;border-bottom-color:currentColor}
+.toc .home{opacity:1;padding-right:14px;margin-right:4px;border-right:1px solid rgba(0,0,0,.15);border-bottom:none}
+.toc .p2{margin-left:8px;padding-left:16px;border-left:1px solid rgba(0,0,0,.15)}
+h2[id]{scroll-margin-top:72px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
@@ -53,10 +65,12 @@
     </div>
   </div>
 </header>
+<nav class="toc" aria-label="Sections on this page"><div class="row"><a class="home" href="../../#work">&larr; All work</a><a href="#problem">Problem</a><a href="#how-it-works">How it works</a><a href="#engineering">Engineering</a><a href="#limits">Limits</a></div></nav>
+
 
 <section>
   <div class="in">
-    <h2>The problem</h2>
+    <h2 id="problem">The problem</h2>
     <p class="lead">One vendor quotes a big setup fee and a small monthly fee. Another skips the setup fee but charges more each month. A third leaves out a fee entirely. Comparing them by eye is slow, and the cheapest choice depends on how long you plan to stay.</p>
     <div class="quotes" aria-label="Example of three fictional vendor quotes">
       <div class="quote"><h3>Northwind</h3><dl><dt>Setup fee</dt><dd>Lower</dd><dt>Monthly fee</dt><dd>Higher</dd></dl></div>
@@ -70,7 +84,7 @@
 
 <section style="background:var(--paper)">
   <div class="in">
-    <h2>How it works</h2>
+    <h2 id="how-it-works">How it works</h2>
     <div class="steps">
       <div class="step"><h3>Read the quotes</h3>Plain-text quotes or a CSV. It pulls out setup fee, monthly fee, timeline, contract length and support level.</div>
       <div class="step"><h3>Total the cost</h3>Setup fee plus monthly fee times the comparison window you choose: 12, 24 or 36 months.</div>
@@ -87,7 +101,7 @@
 
 <section class="prod">
   <div class="in">
-    <h2>Built like production software</h2>
+    <h2 id="engineering">Built like production software</h2>
     <p class="lead">It's a small tool, but it's built the way a team would want to run it.</p>
     <div class="pgrid">
       <div><h3>Tested against hand-worked answers</h3><p>24 test cases, with expected results worked out by hand: 7 for reading quotes, 9 for scoring, 8 for CSV input.</p></div>
@@ -102,7 +116,7 @@
 
 <section>
   <div class="in">
-    <h2>Limits</h2>
+    <h2 id="limits">Limits</h2>
     <ul class="lim">
       <li>The rule-based parser knows common phrasing; unusual quotes need the AI mode.</li>
       <li>Support scoring is a simple keyword check, and the default weights are my assumptions.</li>
@@ -113,5 +127,12 @@
   </div>
 </section>
 <footer><div class="in"><p>Sample vendors and quotes are fictional.</p></div></footer>
+<script>
+(function(){var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+if(!('IntersectionObserver' in window)||!links.length)return;
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});var a=map[e.target.id];if(a){a.classList.add('on');a.scrollIntoView({block:'nearest',inline:'nearest'});}}});},{rootMargin:'-80px 0px -70% 0px'});
+Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();
+</script>
 </body>
 </html>

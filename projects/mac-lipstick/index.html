@@ -121,6 +121,18 @@ pre.code{max-width:100%}
 .smc .div{display:block;height:24px;margin:2px 0 4px}
 .smc .div em{white-space:nowrap}
 @media (max-width:820px){.chain2,.three,.sm{grid-template-columns:1fr}}
+
+/* in-page section legend */
+.toc{position:sticky;top:0;z-index:30;background:var(--paper,#fff);border-bottom:1px solid rgba(0,0,0,.12);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.toc .row{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.toc .row::-webkit-scrollbar{display:none}
+.toc a{display:inline-block;padding:13px 10px;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink,#1c2541);opacity:.62;border-bottom:3px solid transparent}
+.toc a:hover{opacity:1}
+.toc a.on{opacity:1;border-bottom-color:currentColor}
+.toc .home{opacity:1;padding-right:14px;margin-right:4px;border-right:1px solid rgba(0,0,0,.15);border-bottom:none}
+.toc .p2{margin-left:8px;padding-left:16px;border-left:1px solid rgba(0,0,0,.15)}
+h2[id]{scroll-margin-top:72px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
@@ -133,10 +145,12 @@ pre.code{max-width:100%}
     <p class="facts"><b>Purdue University</b>, team assignment 1 (Part 1)<br>Plus an independent follow-up on convenience retail (<a href="#part2">Part 2</a>)<br>Team of 6, market research<br>Sources: industry reports, Yahoo Finance, FRED</p>
   </div>
 </header>
+<nav class="toc" aria-label="Sections on this page"><div class="row"><a class="home" href="../../#work">&larr; All work</a><a href="#summary">Summary</a><a href="#market">Market</a><a href="#buyers">Buyers</a><a href="#rivals">Rivals</a><a href="#findings">Findings</a><a href="#part-2" class="p2">Part 2</a><a href="#channel-size">Channel size</a><a href="#shoppers">Shoppers</a><a href="#financials">Financials</a><a href="#model">Model</a><a href="#recommendation">Recommendation</a></div></nav>
+
 
 <div class="in kit">
   <div class="txt">
-    <h2>The short version</h2>
+    <h2 id="summary">The short version</h2>
     <p>The market MAC plays in is growing about 4.8% a year. MAC's parent company isn't: Est&eacute;e Lauder's revenue fell 9.9% since 2023 while L&rsquo;Or&eacute;al and Kos&eacute; grew. The growth is in liquid formats, matte finishes and online sales, so that's where MAC would need to win.</p>
   </div>
   <div class="nums">
@@ -149,7 +163,7 @@ pre.code{max-width:100%}
 
 <section>
   <div class="in">
-    <h2>Defining the market</h2>
+    <h2 id="market">Defining the market</h2>
     <p class="lead">We focused on high-end lipstick, the premium slice of the lipstick industry where MAC competes for shoppers who want professional-quality products. The global lipstick market was worth about $9.5B in 2024 and is forecast to reach $15.2B by 2034 (Global Market Insights, 2025).</p>
     <p>Three things drive that growth: more shoppers are willing to pay for premium, demand for organic and eco-friendly formulas is rising, and social media, beauty influencers and online shopping steer buyers to brands like MAC.</p>
     <div class="two">
@@ -161,7 +175,7 @@ pre.code{max-width:100%}
 
 <section style="background:var(--paper)">
   <div class="in">
-    <h2>Who buys, and how they choose</h2>
+    <h2 id="buyers">Who buys, and how they choose</h2>
     <p class="lead">Mostly women aged 18 to 40, along with some men and nonbinary shoppers. The buyer is usually the user, but friends, partners and family often buy lipstick as a gift.</p>
     <div class="two">
       <div class="a" style="background:var(--bone)">
@@ -180,7 +194,7 @@ pre.code{max-width:100%}
 
 <section>
   <div class="in">
-    <h2>How MAC compares with its rivals</h2>
+    <h2 id="rivals">How MAC compares with its rivals</h2>
     <p class="lead">We compared MAC's parent company with the parents of two close competitors, using trailing-twelve-month figures from Yahoo Finance.</p>
     <div class="comp" role="table" aria-label="Revenue growth since 2023 and EBIT margin by company">
       <div class="comp-grid">
@@ -213,7 +227,7 @@ pre.code{max-width:100%}
 
 <section class="verdict">
   <div class="in">
-    <h2>What the research says</h2>
+    <h2 id="findings">What the research says</h2>
     <p>Category growth alone won't fix MAC's numbers. Its parent is shrinking and losing money at the operating level while its rivals grow. The growth in lipstick is in liquid formats, matte finishes and online channels, so those are where MAC would need to win.</p>
   </div>
 </section>
@@ -222,7 +236,7 @@ pre.code{max-width:100%}
 <section class="p2head" id="part2">
   <div class="in">
     <p class="tag">Part 2 &middot; independent follow-up, December 2026</p>
-    <h2>Should MAC sell in convenience stores?</h2>
+    <h2 id="part-2">Should MAC sell in convenience stores?</h2>
     <p class="lead">After the class project I took the research one step further and assessed whether MAC should enter convenience retail. I sized the channel, matched it to MAC&rsquo;s buyers, benchmarked real company financials pulled from SEC filings with SQL, and built a three-year scenario model in Excel.</p>
     <p class="facts2"><b>My part:</b> all of Part 2, on my own<br>Python, SQL (DuckDB), Excel<br>Sources: SEC 10-K filings, NACS, Circana, MAC</p>
     <div class="dl"><a href="part2/MAC_Convenience_Entry_Model.xlsx">Download the Excel model</a><a href="part2/sql/03_latest_benchmark.sql">See the SQL</a></div>
@@ -231,7 +245,7 @@ pre.code{max-width:100%}
 
 <section>
   <div class="in">
-    <h2>How big is the channel?</h2>
+    <h2 id="channel-size">How big is the channel?</h2>
     <p class="lead">Convenience stores are a huge channel overall, but health and beauty is a small corner of it, and lipstick is a small corner of that.</p>
     <div class="chain2" role="list">
       <div role="listitem"><b>151,975</b><span>U.S. convenience stores at the end of 2025</span></div>
@@ -246,7 +260,7 @@ pre.code{max-width:100%}
 
 <section style="background:var(--paper)">
   <div class="in">
-    <h2>Who would buy it there?</h2>
+    <h2 id="shoppers">Who would buy it there?</h2>
     <p class="lead">Part 1 found MAC&rsquo;s buyers are mostly women 18 to 40 who choose on shade range, finish and wear. Three convenience-store segments could overlap with them:</p>
     <div class="three">
       <div><h3>Urban commuters</h3>Grab-and-go shoppers in city-center stores who need a quick touch-up. The best fit, but a small share of stores.</div>
@@ -259,7 +273,7 @@ pre.code{max-width:100%}
 
 <section>
   <div class="in">
-    <h2>What the financials say</h2>
+    <h2 id="financials">What the financials say</h2>
     <p class="lead">I pulled every company&rsquo;s annual 10-K figures from the SEC&rsquo;s XBRL data, loaded them into DuckDB, and wrote SQL to clean, de-duplicate and compare them. Latest fiscal year for each company:</p>
     <div class="scroll"><table>
       <thead><tr><th>Company</th><th>Revenue</th><th>3-yr revenue growth / yr</th><th>Gross margin</th><th>Operating margin</th><th>Advertising % of sales</th></tr></thead>
@@ -292,7 +306,7 @@ ORDER BY m.revenue_musd DESC;</pre></div>
 
 <section style="background:var(--paper)">
   <div class="in">
-    <h2>The three-year model</h2>
+    <h2 id="model">The three-year model</h2>
     <p class="lead">Three scenarios, from a cautious 500-store pilot to 3,000 stores selling 1.5 lipsticks a week each. Every assumption is in the spreadsheet with its source, or marked as my assumption where no public number exists.</p>
     <div class="scroll"><table>
       <thead><tr><th>Scenario</th><th>Year 1 sales</th><th>Year 2 sales</th><th>Year 3 sales</th><th>Year 2 growth</th><th>Year 1 contribution</th><th>3-year contribution</th></tr></thead>
@@ -316,7 +330,7 @@ ORDER BY m.revenue_musd DESC;</pre></div>
 
 <section class="verdict">
   <div class="in">
-    <h2>My recommendation</h2>
+    <h2 id="recommendation">My recommendation</h2>
     <p>Don&rsquo;t roll MAC out across convenience stores. The money is small next to Estée Lauder&rsquo;s size, the base case only pays back in Year 2, and a $25 prestige lipstick next to gas-station sundries works against the brand image that justifies its price.</p>
     <p>If MAC wants to test the idea, run a small pilot in airport and city-center stores, where travelers and commuters overlap with its buyers. Set a clear go/no-go bar: at least one lipstick per store per week by month six. A cheaper mini format would be worth testing at the same time.</p>
   </div>
@@ -329,5 +343,12 @@ ORDER BY m.revenue_musd DESC;</pre></div>
     <p>Part 1 is a student project at Purdue University; Part 2 is my own follow-up. Not affiliated with or endorsed by MAC Cosmetics or The Est&eacute;e Lauder Companies.</p>
   </div>
 </footer>
+<script>
+(function(){var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+if(!('IntersectionObserver' in window)||!links.length)return;
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});var a=map[e.target.id];if(a){a.classList.add('on');a.scrollIntoView({block:'nearest',inline:'nearest'});}}});},{rootMargin:'-80px 0px -70% 0px'});
+Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();
+</script>
 </body>
 </html>

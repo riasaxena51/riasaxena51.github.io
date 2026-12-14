@@ -129,6 +129,18 @@ footer p{max-width:none;margin:0 0 8px}
   section{padding:60px 0}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* in-page section legend */
+.toc{position:sticky;top:0;z-index:30;background:var(--paper,#fff);border-bottom:1px solid rgba(0,0,0,.12);box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.toc .row{max-width:1120px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:6px;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+.toc .row::-webkit-scrollbar{display:none}
+.toc a{display:inline-block;padding:13px 10px;font-size:14px;font-weight:600;text-decoration:none;color:var(--ink,#1c2541);opacity:.62;border-bottom:3px solid transparent}
+.toc a:hover{opacity:1}
+.toc a.on{opacity:1;border-bottom-color:currentColor}
+.toc .home{opacity:1;padding-right:14px;margin-right:4px;border-right:1px solid rgba(0,0,0,.15);border-bottom:none}
+.toc .p2{margin-left:8px;padding-left:16px;border-left:1px solid rgba(0,0,0,.15)}
+h2[id]{scroll-margin-top:72px}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
@@ -143,10 +155,12 @@ footer p{max-width:none;margin:0 0 8px}
     </div>
   </div>
 </header>
+<nav class="toc" aria-label="Sections on this page"><div class="row"><a class="home" href="../../#work">&larr; All work</a><a href="#summary">Summary</a><a href="#market-size">Market size</a><a href="#product-price">Product &amp; price</a><a href="#launch-plan">Launch plan</a><a href="#p-l">P&amp;L</a><a href="#excel-model">Excel model</a><a href="#next-steps">Next steps</a></div></nav>
+
 
 <div class="in kit">
   <div class="brief">
-    <h2>The short version</h2>
+    <h2 id="summary">The short version</h2>
     <p>Canadian shoppers complain that unscented bags don't control odor and scented bags smell artificial. We designed a bag with a sealed charcoal-and-zeolite patch that absorbs odor, sized the market, planned the launch, and modeled whether it makes money.</p>
     <p>It does, from Year 2. Revenue grows from $1.05M to $7.49M over four years, and operating income reaches about $3.0M once the product matures.</p>
     <p class="role"><b>My part:</b> market sizing, the four-year P&amp;L, the 24-month S&amp;OP volume forecast, and the consumer and competitor research. The product concept, launch plan and final deck were team work.</p>
@@ -161,7 +175,7 @@ footer p{max-width:none;margin:0 0 8px}
 
 <section>
   <div class="in">
-    <h2>Sizing the opportunity</h2>
+    <h2 id="market-size">Sizing the opportunity</h2>
     <p class="lead">Published forecasts put the Canadian market at $463.6M in 2024, growing to $656.8M by 2032 (DataBridge), about 4.5% a year. White bags hold 35.8% of volume and grow 4.4% a year; scented bags hold 8.96% and grow 5.6%. Both beat the 4.51% category average, and together they're worth about $207.4M.</p>
     <h3>Glad's white-bag business, built from the top down</h3>
     <div class="chain" role="list">
@@ -198,7 +212,7 @@ footer p{max-width:none;margin:0 0 8px}
 
 <section>
   <div class="in">
-    <h2>The product and the price</h2>
+    <h2 id="product-price">The product and the price</h2>
     <p class="lead">NeutralAir adds a sealed mineral patch of bamboo charcoal and zeolite at the bottom seam, where liquids and food scraps release the most odor. It absorbs ammonia, sulfur and organic odor molecules on its own, and it sits outside the waste so it never leaks.</p>
     <div class="ladder" role="table" aria-label="Shelf prices for tall kitchen bags">
       <div class="rung us" role="row"><span role="cell">Glad NeutralAir (proposed)</span><span class="bar" style="width:85.7%"></span><span class="v" role="cell">$14.97</span></div>
@@ -212,7 +226,7 @@ footer p{max-width:none;margin:0 0 8px}
 
 <section style="background:var(--paper)">
   <div class="in">
-    <h2>Launch plan and volume forecast</h2>
+    <h2 id="launch-plan">Launch plan and volume forecast</h2>
     <div class="phases">
       <div class="phase"><small>Phase 1, Q1 to Q2</small><h3>Grocery and mass retail</h3>Loblaws, Sobeys, Metro and Walmart, where Glad's share is highest. End-caps and shelf talkers at launch.</div>
       <div class="phase"><small>Phase 2, Q3</small><h3>Warehouse clubs</h3>Costco 50 to 100 count packs, once the bag has proven it sells.</div>
@@ -232,7 +246,7 @@ footer p{max-width:none;margin:0 0 8px}
 
 <section>
   <div class="in">
-    <h2>Does it pay off?</h2>
+    <h2 id="p-l">Does it pay off?</h2>
     <p class="lead">After a $2.3M operating loss in Year 0 for development and setup, the bag turns a profit in Year 2 and earns about $3.0M in Year 4, at a 60% gross margin.</p>
     <div class="chart">
       <div class="legend"><span><i style="background:var(--rev)"></i>Revenue</span><span><i style="background:var(--oi)"></i>Operating income</span><span><i style="background:var(--loss)"></i>Operating loss</span></div>
@@ -255,7 +269,7 @@ footer p{max-width:none;margin:0 0 8px}
 
 <section style="background:var(--mint)">
   <div class="in">
-    <h2>From the Excel model</h2>
+    <h2 id="excel-model">From the Excel model</h2>
     <p class="lead">Snapshots of the team's spreadsheets from the final deck. Select one to open it full size, or <a href="Glad_NeutralAir_Model.xlsx">download the rebuilt Excel model</a>, which recreates these sheets with every formula written out.</p><p class="small">The original market-sizing sheet shows the Canada market as $0.32472B; the formula gives $0.3274B, so the figures on this page use the corrected value.</p>
     <div class="sheets">
       <figure><a href="img/market-sizing-sheet.png"><img src="img/market-sizing-sheet.png" alt="Excel market sizing: global market $13.53B, North America 26.89%, Canada 9%, white bag category 35.8%, Glad white bag $36M" loading="lazy"></a><figcaption>Market sizing, from the global market down to Glad's white-bag business.</figcaption></figure>
@@ -268,7 +282,7 @@ footer p{max-width:none;margin:0 0 8px}
 
 <section class="next">
   <div class="in">
-    <h2>What I'd test next</h2>
+    <h2 id="next-steps">What I'd test next</h2>
     <ol>
       <li><b>Demand at $14.97.</b> The volume targets are planning assumptions, not measured demand. A small price test in a few stores would show whether shoppers pay a premium over a $6.97 store brand.</li>
       <li><b>The market-size gap.</b> The published and top-down estimates differ by about $136M. Knowing which is closer would sharpen the forecast.</li>
@@ -338,6 +352,13 @@ footer p{max-width:none;margin:0 0 8px}
   mk(p,'text',{x:L+gw*4.5-bw,y:Y2(rev[4])-8,'text-anchor':'middle','class':'vlab'},'$7.49M');
   mk(p,'text',{x:L+gw*.5+bw/2+1,y:Y2(oi[0])+16,'text-anchor':'middle','class':'vlab'},'-$2.30M');
 })();
+</script>
+<script>
+(function(){var links=[].slice.call(document.querySelectorAll('.toc a[href^="#"]'));
+if(!('IntersectionObserver' in window)||!links.length)return;
+var map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a;});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(a){a.classList.remove('on')});var a=map[e.target.id];if(a){a.classList.add('on');a.scrollIntoView({block:'nearest',inline:'nearest'});}}});},{rootMargin:'-80px 0px -70% 0px'});
+Object.keys(map).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el);});})();
 </script>
 </body>
 </html>
