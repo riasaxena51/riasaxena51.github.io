@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,600&family=Caveat:wght@500;600&family=Anton&family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,600&family=Caveat:wght@500;600&family=Anton&family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#fbf6ec; --sky:#cfe2f8; --blue:#2e5eaa; --navy:#1c2541;
@@ -78,15 +78,10 @@ em{font-family:var(--serif);font-style:italic}
 @media (prefers-reduced-motion:reduce){.hi .books{transition:none}}
 .hi .stage{z-index:1}
 .hi .sketch{position:absolute;z-index:3;display:none;bottom:calc(var(--stageh) * .09);height:auto;color:#fbf6ec;pointer-events:none}
-.hi .sketch .ln{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.hi .sketch .thin{stroke-width:1.4;opacity:.8}
+.hi .sketch .ln{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.hi .sketch .thin{stroke-width:1.5;opacity:.85}
 .hi .sketch .gold{stroke:#f5c542}
 .hi .sketch.placed{display:block}
-.hi .clouds{position:absolute;z-index:3;display:none;color:#fbf6ec;pointer-events:none;height:auto}
-.hi .clouds.placed{display:block}
-.hi .clouds .ln{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.hi .clouds .thin{stroke-width:1.4;opacity:.8}
-.hi .clouds .gold{stroke:#f5c542}
 .hi .trees{position:absolute;z-index:3;display:none;overflow:visible;color:#fbf6ec;pointer-events:none}
 .hi .trees.placed{display:block}
 .hi .trees .ln{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
@@ -101,13 +96,14 @@ em{font-family:var(--serif);font-style:italic}
 .hi .scrollcue:hover span{text-decoration:underline;text-underline-offset:4px}
 
 /* nav */
-.nav{background:var(--navy);color:var(--sky);position:relative;z-index:5}
-.nav a,.nav .logo{color:var(--sky)}
+.nav{background:#f9d6dc;color:var(--navy);position:relative;z-index:5;border-bottom:1.5px solid var(--navy)}
+.nav a,.nav .logo{color:var(--navy)}
+.nav .logo{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600}
 .nav .in{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px;gap:16px}
 .logo{font-family:var(--serif);font-size:28px;line-height:.9;text-decoration:none}
 .logo i{display:block;font-size:22px;margin-left:16px}
-.nav nav{display:flex;gap:22px;font-size:14px;font-weight:600}
-.nav nav a{text-decoration:none}.nav nav a:hover{text-decoration:underline}
+.nav nav{display:flex;gap:24px;font-family:"Playfair Display",Georgia,serif;font-size:16px;font-weight:500;letter-spacing:.01em}
+.nav nav a{text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}.nav nav a:hover,.nav nav a:focus-visible{border-bottom-color:var(--navy)}
 
 /* hero */
 .hero .in{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:80px}
@@ -247,7 +243,7 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
   .notes{grid-template-columns:1fr 1fr}
   .scallop{padding:40px 26px}
   .nav .in{flex-wrap:wrap;row-gap:6px}
-  .nav nav{width:100%;overflow-x:auto;gap:16px;font-size:13px;padding-bottom:2px;scrollbar-width:none}
+  .nav nav{width:100%;overflow-x:auto;gap:16px;font-size:14.5px;padding-bottom:2px;scrollbar-width:none}
   .nav nav::-webkit-scrollbar{display:none}
 }
 @media (max-width:520px){.notes{grid-template-columns:1fr;gap:32px}.collage{height:340px}.note{width:150px}.note b{font-size:34px}.stamp{width:96px;height:112px}.scallop{padding:30px 22px}.stamp .ring{width:66px;height:66px;font-size:26px}}
@@ -341,7 +337,14 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
   <div class="stage">
     <div class="wallx" aria-hidden="true"></div>
     <img class="ledge" src="assets/ledge.webp" alt="" aria-hidden="true" width="1717" height="1127">
-    <svg class="sketch" viewBox="0 0 440 540" aria-hidden="true"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs><g filter="url(#rough)">
+    <svg class="sketch" viewBox="0 0 440 540" aria-hidden="true"><defs><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="1" seed="4"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter></defs><g filter="url(#rough)">
+
+  <!-- sky: clouds kept clear of the tower -->
+  <path class="ln" d="M40 170 c-22 0 -30 -26 -10 -34 c-2 -24 30 -32 42 -14 c10 -22 46 -20 52 4 c20 -6 34 14 22 30 c10 14 -2 30 -20 26 z"/><path class="ln thin" d="M58 146 q9 -7 18 0"/>
+  <g transform="translate(64,268) scale(.6)"><path class="ln" d="M0 0 c-22 0 -30 -26 -10 -34 c-2 -24 30 -32 42 -14 c10 -22 46 -20 52 4 c20 -6 34 14 22 30 c10 14 -2 30 -20 26 z"/></g>
+  <g transform="translate(316,116) scale(.78)"><path class="ln" d="M0 0 c-22 0 -30 -26 -10 -34 c-2 -24 30 -32 42 -14 c10 -22 46 -20 52 4 c20 -6 34 14 22 30 c10 14 -2 30 -20 26 z"/></g>
+  <path class="ln thin gold" d="M150 96 h34 M162 106 h24 M318 176 h40 M332 186 h28"/>
+  <path class="ln thin" d="M118 60 q6 -6 12 0 q6 -6 12 0 M352 40 q5 -5 10 0 q5 -5 10 0"/>
 
   <!-- far tree line -->
   <path class="ln thin" d="M8 512 q8 -22 24 -18 q8 -20 28 -12 q14 -12 26 4 M330 512 q4 -16 18 -14 q10 -18 28 -6 q14 -8 22 6 q12 2 12 16"/>
@@ -386,15 +389,7 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
   <path class="ln" d="M0 512 C120 508, 280 516, 440 510"/>
   <path class="ln thin" d="M40 520 l4 -6 M120 521 l3 -6 M200 520 l4 -6 M262 521 l3 -6 M380 520 l4 -6"/>
 </g></svg>
-    <svg class="clouds" viewBox="0 0 440 170" aria-hidden="true"><defs><filter id="roughc"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="2.6"/></filter></defs><g filter="url(#roughc)">
-      <g transform="translate(0,-14)"><path class="ln" d="M40 96 c-22 0 -30 -26 -10 -34 c-2 -24 30 -32 42 -14 c10 -22 46 -20 52 4 c20 -6 34 14 22 30 c10 14 -2 30 -20 26 z"/>
-      <path class="ln thin" d="M56 70 q10 -8 20 0 M98 60 q8 -6 16 2"/></g>
-      <g transform="translate(130,-128)"><path class="ln" d="M196 190 c-18 0 -24 -22 -8 -28 c0 -20 26 -26 36 -10 c8 -18 38 -16 42 4 c16 -4 28 12 18 24 c8 12 -2 24 -16 20 z"/>
-      <path class="ln thin" d="M212 168 q8 -6 16 0"/></g>
-      <g transform="translate(296,-112)"><path class="ln thin" d="M70 250 c-12 0 -16 -14 -5 -18 c0 -14 18 -18 24 -7 c6 -12 26 -11 29 3 c11 -3 19 8 12 16 c5 8 -1 16 -11 13 z"/></g>
-      <path class="ln thin gold" d="M176 58 h46 M194 70 h38 M40 128 h40 M58 140 h28"/>
-    </g></svg>
-    <svg class="trees" viewBox="0 0 320 220" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><defs><filter id="roughT"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="2.4"/></filter></defs><g filter="url(#roughT)">
+    <svg class="trees" viewBox="0 0 320 220" preserveAspectRatio="xMaxYMax meet" aria-hidden="true"><defs><filter id="roughT"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="1.3"/></filter></defs><g filter="url(#roughT)">
       <!-- ground runs on to the left to meet the campus sketch -->
       <path class="ln ground" d="M0 211 C100 208, 200 213, 320 209"/>
       <!-- tall pine -->
@@ -670,15 +665,6 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
           tr.style.left=tl+'px';tr.style.top=(groundY-209*k)+'px';
         }
       }
-    }
-    var cl=document.querySelector('.hi .clouds'),skp=document.querySelector('.hi .sketch');
-    if(cl){
-      // drifting over the bell tower side, between the name and the campus sketch
-      if(!skp||!skp.classList.contains('placed')){cl.classList.remove('placed');}
-      else{var skr=skp.getBoundingClientRect(),hiR2=stage.parentNode.getBoundingClientRect().right-st.left,
-            cl0=skr.left-st.left+10, cw=Math.min(400,hiR2-cl0-20), ch=cw*170/440,
-            top=Math.max(nr2().bottom-st.top+8, skr.top-st.top-ch*.9);
-        cl.classList.add('placed');cl.style.width=cw+'px';cl.style.left=cl0+'px';cl.style.top=top+'px';}
     }
   }
   function go(){if(img.complete)place();else img.addEventListener('load',place,{once:true});}
