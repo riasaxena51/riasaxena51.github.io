@@ -96,14 +96,16 @@ em{font-family:var(--serif);font-style:italic}
 .hi .scrollcue:hover span{text-decoration:underline;text-underline-offset:4px}
 
 /* nav */
-.nav{background:#f9d6dc;color:var(--navy);position:relative;z-index:5;border-bottom:1.5px solid var(--navy)}
-.nav a,.nav .logo{color:var(--navy)}
-.nav .logo{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600}
+.nav{background:var(--navy);color:#f9d6dc;position:relative;z-index:5}
+.nav a,.nav .logo{color:#f9d6dc}
+.nav .logo{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:600;white-space:nowrap}
+.nav .logo i{display:inline;margin-left:.22em;font-size:inherit}
 .nav .in{display:flex;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:14px;gap:16px}
 .logo{font-family:var(--serif);font-size:28px;line-height:.9;text-decoration:none}
 .logo i{display:block;font-size:22px;margin-left:16px}
 .nav nav{display:flex;gap:24px;font-family:"Playfair Display",Georgia,serif;font-size:16px;font-weight:500;letter-spacing:.01em}
-.nav nav a{text-decoration:none;padding:2px 0;border-bottom:2px solid transparent}.nav nav a:hover,.nav nav a:focus-visible{border-bottom-color:var(--navy)}
+.nav nav a{text-decoration:none;display:inline-block;white-space:nowrap;padding:2px 0;transition:transform .18s ease,color .18s ease}.nav nav a:hover,.nav nav a:focus-visible{transform:scale(1.14);color:#fff}
+@media (prefers-reduced-motion:reduce){.nav nav a{transition:none}}
 
 /* hero */
 .hero .in{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:80px}
@@ -142,10 +144,19 @@ section{padding:90px 0}
 h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,62px);line-height:1;text-align:center;margin:0 0 12px}
 h2 em{color:var(--blue)}
 .center{text-align:center;color:var(--ink-2);margin:0 auto 50px;max-width:52ch}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+.tabs button{all:unset;cursor:pointer;font-weight:600;font-size:15px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);transition:background .15s ease,color .15s ease,transform .15s ease}
+.tabs button:hover{transform:translateY(-2px)}
+.tabs button[aria-selected="true"],.tabs button[aria-pressed="true"]{background:var(--navy);color:var(--cream)}
+.tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.tabs .n{font-weight:500;opacity:.65;margin-left:6px}
+.work-tabs{justify-content:center;margin-top:26px}
+[role="tabpanel"][hidden]{display:none}
+@media (prefers-reduced-motion:reduce){.tabs button{transition:none}}
 .work{display:grid;grid-template-columns:1fr 1fr;gap:56px 44px}
 .proj{position:relative;text-decoration:none;display:block;padding-top:120px}
 .proj .pic{position:absolute;top:0;left:9%;width:70%;height:170px;overflow:hidden;background:#fff;padding:8px;box-shadow:0 8px 20px rgba(28,37,65,.14);transform:rotate(-2.5deg);z-index:1}
-.proj:nth-child(even) .pic{transform:rotate(2.5deg);left:auto;right:9%}
+.proj.alt .pic{transform:rotate(2.5deg);left:auto;right:9%}
 .proj .pic img{width:100%;height:100%;object-fit:cover;object-position:top left}
 .paper{position:relative;z-index:2;padding:22px 24px 22px;min-height:190px}
 .paper .tab{position:absolute;top:-24px;left:0;font-size:11.5px;font-weight:600;padding:5px 12px;border-radius:6px 6px 0 0;background:inherit}
@@ -160,7 +171,9 @@ h2 em{color:var(--blue)}
 .p-bid .paper{background:var(--butter)}
 .p-mac .paper{background:#f4d9d3}
 .p-senic .paper{background:#dfe8f6}
-.work>.proj:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 22px)}
+.p-erd .paper{background:#e4dcf3}
+.work>.proj.solo{grid-column:1/-1;justify-self:center;width:calc(50% - 22px)}
+.proj[hidden]{display:none}
 .proj:hover h3{text-decoration:underline}
 .swatch{display:grid;grid-template-columns:repeat(6,1fr);height:100%}
 .term{background:var(--navy);color:#e9ecf6;height:100%;font:12.5px/1.7 ui-monospace,Menlo,monospace;padding:14px 16px}
@@ -173,7 +186,7 @@ h2 em{color:var(--blue)}
 .band .center{color:#c4cbe0}
 .notes{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
 .card{padding:28px 22px 26px;min-height:200px;color:var(--navy);display:flex;flex-direction:column;justify-content:center;text-align:center;box-shadow:0 8px 18px rgba(0,0,0,.18)}
-.card p{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(26px,2.4vw,32px);line-height:1.04;letter-spacing:.01em;margin:0}
+.card p{font-family:Anton,Impact,'Arial Narrow',sans-serif;font-weight:400;text-transform:none;font-size:clamp(28px,2.6vw,35px);line-height:1.05;letter-spacing:.012em;margin:0}
 .card small{display:block;margin-top:14px;font-size:13.5px;font-weight:600;line-height:1.35;color:var(--ink-2)}
 .card:nth-child(1){background:var(--sand);transform:rotate(-3deg)}
 .card:nth-child(2){background:var(--sky);transform:rotate(2deg) translateY(14px)}
@@ -184,10 +197,11 @@ h2 em{color:var(--blue)}
 
 /* about stripes */
 .stripes{background:repeating-linear-gradient(90deg,var(--sky) 0 26px,#eaf2fc 26px 52px)}
-.scallop-wrap{max-width:740px;margin:0 auto;padding:11px;background:radial-gradient(circle 11px,#fff 96%,transparent) -11px -11px/22px 22px}
+.scallop-wrap{max-width:920px;margin:0 auto;padding:11px;background:radial-gradient(circle 11px,#fff 96%,transparent) -11px -11px/22px 22px}
 .scallop{background:#fff;padding:44px 48px 40px}
 .scallop h2{text-align:left;font-size:44px;margin-bottom:18px}
-.scallop p{margin:0 0 14px}
+.scallop p{margin:0 0 14px;text-align:justify;text-wrap:pretty}
+@media (max-width:640px){.scallop p{text-align:left}}
 .scallop p b{font-weight:600;color:var(--blue)}
 .scallop .quote{font-family:var(--serif);font-style:italic;font-size:26px;line-height:1.25;color:var(--blue);margin:22px 0 0}
 .tools{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 0;padding:0;list-style:none}
@@ -226,8 +240,8 @@ h2 em{color:var(--blue)}
 .tb-links{margin:0;display:flex;flex-wrap:wrap;gap:8px}
 .tb-links a{font-size:13.5px;font-weight:600;color:var(--navy);background:var(--butter);border-radius:999px;padding:4px 12px;text-decoration:none}
 .tb-links a:hover{text-decoration:underline}
-@media (max-width:1000px){.tb-wrap{grid-template-columns:1fr}.tb-card{position:static;min-height:0;padding:18px 20px}.tb-name{font-size:28px;margin-bottom:10px}.tb-for,.tb-use{font-size:14px;margin-bottom:10px}}
-@media (max-width:640px){.tb-group{grid-template-columns:1fr;gap:12px;padding:18px 16px;border-radius:22px}.tb-row{gap:12px 4px}.tool{width:70px}.tool .mono{width:58px;height:58px;font-size:18px;border-radius:15px}.tool .nm{font-size:12.5px}}
+@media (max-width:1000px){.tb-wrap{grid-template-columns:1fr}.tb-card{position:sticky;top:auto;bottom:10px;min-height:0;order:2;padding:18px 20px}.tb-name{font-size:28px;margin-bottom:10px}.tb-for,.tb-use{font-size:14px;margin-bottom:10px}}
+@media (max-width:640px){.tb-group{grid-template-columns:1fr;gap:12px;padding:18px 16px;border-radius:22px}.tb-row{gap:12px 4px}.tool{width:76px}.tool .mono{width:58px;height:58px;font-size:18px;border-radius:15px}.tool .nm{font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){.tool .mono{transition:none}}
 
 /* contact */
@@ -238,7 +252,7 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
 
 @media (max-width:860px){
   .hero .in,.work{grid-template-columns:1fr}
-  .work>.proj:last-child:nth-child(odd){width:auto;justify-self:stretch}
+  .work>.proj.solo{width:auto;justify-self:stretch}
   .collage{height:400px;margin-top:10px}
   .notes{grid-template-columns:1fr 1fr}
   .scallop{padding:40px 26px}
@@ -251,6 +265,21 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
 
 /* off the clock */
 .dance{background:#fbe7e3;border-top:1.5px solid var(--navy)}
+.otc-h{text-align:left;margin-bottom:10px}
+.otc-lede{font-size:18px;max-width:60ch;margin:0 0 26px;color:var(--ink-2)}
+.otc-panel{animation:otcIn .25s ease}
+@keyframes otcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.otc-panel{animation:none}}
+.otc-sub{font-family:"Caveat",cursive;font-weight:600;font-size:38px;color:var(--blue);margin:56px 0 18px;line-height:1}
+.otc-sub:first-of-type{margin-top:0}
+.lead-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.lead-card,.eir{background:#fff;border:1.5px solid var(--navy);border-radius:22px;padding:24px 24px 22px;box-shadow:6px 6px 0 var(--navy)}
+.lead-card h4,.eir h4{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1;margin:2px 0 10px;color:var(--navy)}
+.lead-card p:last-child,.eir p:last-child{margin:0;line-height:1.55}
+.lead-org{margin:0;font-size:13.5px;font-weight:700;color:var(--blue)}
+.eir{max-width:640px}
+@media (max-width:860px){.lead-grid{grid-template-columns:1fr}}
+
 .dance .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center}
 .dance h2{text-align:left;margin-bottom:22px}
 .dance .txt p{font-size:17px;max-width:46ch;margin:0 0 16px}
@@ -273,9 +302,9 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
 @media (prefers-reduced-motion:reduce){.gallery figure{transform:none}}
 
 /* experience */
-.jr{position:relative;background:#e6effa;padding:130px 0 150px}
+.jr{position:relative;background:#e6effa;padding:70px 0 150px}
 .jr-wave{position:absolute;left:0;width:100%;height:70px;display:block}
-.jr-wave.top{top:-1px}.jr-wave.top .fill{fill:#f6b8b0}.jr-wave.top .edge{fill:none;stroke:var(--navy);stroke-width:1.5;vector-effect:non-scaling-stroke}
+.jr-wave.top{top:-69px}.jr-wave.top .fill{fill:#e6effa}.jr-wave.top .edge{fill:none;stroke:var(--navy);stroke-width:1.5;vector-effect:non-scaling-stroke}
 .jr-wave.bottom{bottom:-1px}.jr-wave.bottom .fill{fill:var(--cream)}
 .jr-head{position:relative;display:flex;justify-content:center;align-items:flex-end;gap:10px;margin:0 0 30px}
 .jr-head h2{margin:0}
@@ -296,14 +325,12 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
 .jr-role{margin:0;font-weight:700;color:var(--navy)}
 .jr-meta{margin:2px 0 12px;font-size:14px;color:var(--ink-2)}
 .jr-text p:not(.jr-year):not(.jr-role):not(.jr-meta){margin:0 0 10px;line-height:1.6}
-.jr-text ul:not(.jr-tools){margin:0;padding:0;list-style:none}
-.jr-text ul:not(.jr-tools) li{margin:0 0 10px;line-height:1.55}
-.jr-text ul:not(.jr-tools){text-align:left}
-.jr-text ul:not(.jr-tools) li{padding-left:18px;position:relative}
-.jr-text ul:not(.jr-tools) li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--sun);border:1.5px solid var(--navy)}
-.jr-tools{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0;padding:0;list-style:none}
-.jr-item:not(.flip) .jr-tools{justify-content:flex-end}
-.jr-tools li{font-size:13px;font-weight:600;background:#fff;border:1.5px solid rgba(28,37,65,.18);border-radius:999px;padding:2px 11px}
+.jr-text ul{margin:0;padding:0;list-style:none}
+.jr-text ul li{margin:0 0 10px;line-height:1.55}
+.jr-text ul{text-align:left}
+.jr-text ul li{padding-left:18px;position:relative}
+.jr-text ul li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--sun);border:1.5px solid var(--navy)}
+.jr-item:not(.flip) .jr-text .jr-stack{margin:12px 0 0;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.4;color:var(--blue)}
 .jr-pic{background:#fff;padding:12px 12px 6px;border-radius:6px;box-shadow:0 14px 28px rgba(28,37,65,.14);width:min(330px,100%);transform:rotate(2.5deg);position:relative}
 .jr-item.flip .jr-pic{transform:rotate(-2.5deg)}
 .jr-pic::before{content:"";position:absolute;top:-12px;left:50%;width:86px;height:24px;margin-left:-43px;background:rgba(245,197,66,.6);transform:rotate(-4deg)}
@@ -322,14 +349,13 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
   .jr-dot{grid-column:1;margin-top:10px;box-shadow:0 0 0 5px #e6effa}
   .jr-item .jr-text,.jr-item.flip .jr-text{grid-column:2;grid-row:1;text-align:left}
   .jr-item .jr-pic,.jr-item.flip .jr-pic{grid-column:2;grid-row:2;justify-self:start;margin-top:22px;width:min(280px,100%)}
-  .jr-item:not(.flip) .jr-tools{justify-content:flex-start}
-}
+  .jr-item:not(.flip) }
 </style>
 </head>
 <body>
 <header class="nav"><div class="in">
   <a class="logo" href="./">Ria<i>Saxena</i></a>
-  <nav aria-label="Main"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#toolbox">Toolbox</a><a href="#dance">Dance</a><a href="#contact">Contact</a><a href="https://github.com/riasaxena51">GitHub</a></nav>
+  <nav aria-label="Main"><a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Work</a><a href="#toolbox">Toolbox</a><a href="#dance">Off the clock</a><a href="#contact">Contact</a><a href="https://github.com/riasaxena51">GitHub</a></nav>
 </div></header>
 
 <main>
@@ -429,16 +455,13 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
     <div class="btns"><a class="btn fill" href="#work">See my work</a><a class="btn" href="mailto:rxena51@gmail.com">Email me</a></div>
   </div></div>
 </div></section>
-<div class="ticker" aria-hidden="true"><div class="track">
-  <span>Python</span><span>SQL</span><span>JavaScript</span><span>TypeScript</span><span>C</span><span>Angular</span><span>ASP.NET</span><span>pandas</span><span>NumPy</span><span>SciPy</span><span>statsmodels</span><span>scikit-learn</span><span>PySpark</span><span>Fabric</span><span>Azure</span><span>Tableau</span><span>Excel</span><span>Streamlit</span><span>Git</span><span>ServiceNow</span>
-  <span>Python</span><span>SQL</span><span>JavaScript</span><span>TypeScript</span><span>C</span><span>Angular</span><span>ASP.NET</span><span>pandas</span><span>NumPy</span><span>SciPy</span><span>statsmodels</span><span>scikit-learn</span><span>PySpark</span><span>Fabric</span><span>Azure</span><span>Tableau</span><span>Excel</span><span>Streamlit</span><span>Git</span><span>ServiceNow</span>
-</div></div>
+
 
 
 
 
 <section class="jr" id="experience">
-  <svg class="jr-wave top" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 0 H1440 V22 C1320 58 1200 58 1080 34 S840 6 720 30 S480 66 360 40 S120 8 0 30 Z"/><path class="edge" d="M0 30 C120 8 240 18 360 40 S600 54 720 30 S960 10 1080 34 S1320 58 1440 22"/></svg>
+  <svg class="jr-wave top" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true"><path class="fill" d="M0 30 C120 8 240 18 360 40 S600 54 720 30 S960 10 1080 34 S1320 58 1440 22 V70 H0 Z"/><path class="edge" d="M0 30 C120 8 240 18 360 40 S600 54 720 30 S960 10 1080 34 S1320 58 1440 22"/></svg>
   <div class="in">
   <div class="jr-head"><h2>My <em>journey</em></h2><span class="jr-sofar">(so far)</span><svg class="jr-arrow" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 10 C40 2 70 14 66 36 C62 56 34 52 40 36 C46 20 80 26 92 52 C98 64 100 72 100 80"/><path d="M90 70 L100 82 L108 68"/></svg></div>
   <ol class="jr-list">
@@ -465,7 +488,7 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
 <path class="ln thin" d="M196 70 c0 -10 16 -10 16 0 v22 h-16 Z M204 64 v-8 M199 78 h10"/></g></svg><figcaption>Purdue Memorial Union</figcaption></figure>
     </li>
     <li class="jr-item">
-      <div class="jr-text"><p class="jr-year">2025</p><h3 class="jr-title">A summer in New Delhi</h3><p class="jr-role">Software Engineering Intern, MetLife</p><p class="jr-meta">Jun – Aug 2025, New Delhi, India</p><p>I built METransport, MetLife’s internal transport booking system, which supports 1,000+ daily bookings across 10+ workflows. I designed its data model (4 related tables tracking who booked, which route and which driver), automated the business rules and built dashboards for 3 user roles.</p><ul class="jr-tools" aria-label="Tools"><li>Angular</li><li>ASP.NET Core</li><li>SQL</li></ul></div>
+      <div class="jr-text"><p class="jr-year">2025</p><h3 class="jr-title">A summer in New Delhi</h3><p class="jr-role">Software Engineering Intern, MetLife</p><p class="jr-meta">Jun – Aug 2025, New Delhi, India</p><p>I built METransport, MetLife’s internal transport booking system, which supports 1,000+ daily bookings across 10+ workflows. I designed its data model (4 related tables tracking who booked, which route and which driver), automated the business rules and built dashboards for 3 user roles.</p><p class="jr-stack">Tools: Angular, ASP.NET Core and SQL</p></div>
       <span class="jr-dot" aria-hidden="true"></span>
       <figure class="jr-pic"><svg class="dd" viewBox="0 0 240 180" aria-hidden="true"><defs><filter id="rj3"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#rj3)"><path class="ln" d="M24 74 h120 a10 10 0 0 1 10 10 v44 h-130 Z"/>
 <path class="ln thin" d="M34 84 h22 v18 h-22 Z M64 84 h22 v18 h-22 Z M94 84 h22 v18 h-22 Z M124 84 h20 v28 h-20 Z"/>
@@ -482,7 +505,7 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
       <figure class="jr-pic photo"><img src="assets/journey-grad.webp" alt="Ria in her graduation gown and gold stole on campus, with the Purdue bell tower behind her" width="760" height="686" loading="lazy"><figcaption>under the bell tower</figcaption></figure>
     </li>
     <li class="jr-item">
-      <div class="jr-text"><p class="jr-year">Now<span class="jr-now">Current</span></p><h3 class="jr-title">Consulting at GyanSys</h3><p class="jr-role">Analytics Consultant, GyanSys Inc.</p><p class="jr-meta">Oct 2026 – Present, Carmel, IN</p><ul><li>Analyzed the support process for ~2,000 SAP IT tickets a month, wrote the use cases and built a working AI agent in 2 days with a live ServiceNow API integration in SAP Joule Studio. Tested across three scenarios, it sizes ~220 hours a month of potential savings.</li><li>Built cost scenarios (capacity, licensing, renewals) showing ~20% to ~40% savings; the CEO and C-suite adopted them into the post-acquisition pricing plan.</li><li>Led the licensing workstream and built the PowerPoint for a 10-business-day Power BI migration proposal shown to executives.</li></ul><ul class="jr-tools" aria-label="Tools"><li>SAP Joule Studio</li><li>ServiceNow API</li><li>Excel</li><li>PowerPoint</li><li>Power BI</li></ul></div>
+      <div class="jr-text"><p class="jr-year">Now<span class="jr-now">Current</span></p><h3 class="jr-title">Consulting at GyanSys</h3><p class="jr-role">Analytics Consultant, GyanSys Inc.</p><p class="jr-meta">Oct 2026 – Present, Carmel, IN</p><ul><li>Analyzed the support process for ~2,000 SAP IT tickets a month, wrote the use cases and built a working AI agent in 2 days with a live ServiceNow API integration in SAP Joule Studio. Tested across three scenarios, it sizes ~220 hours a month of potential savings.</li><li>Built cost scenarios (capacity, licensing, renewals) showing ~20% to ~40% savings; the CEO and C-suite adopted them into the post-acquisition pricing plan.</li><li>Led the licensing workstream and built the PowerPoint for a 10-business-day Power BI migration proposal shown to executives.</li></ul><p class="jr-stack">Tools: SAP Joule Studio, ServiceNow API, Excel, PowerPoint and Power BI</p></div>
       <span class="jr-dot" aria-hidden="true"></span>
       <figure class="jr-pic"><svg class="dd" viewBox="0 0 240 180" aria-hidden="true"><defs><filter id="rj4"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#rj4)"><path class="ln" d="M44 50 h120 v80 h-120 Z"/><path class="ln" d="M30 130 h148 l-10 14 h-128 Z"/>
 <path class="ln thin" d="M56 64 h56 a6 6 0 0 1 6 6 v10 a6 6 0 0 1 -6 6 h-46 l-10 8 v-8 a6 6 0 0 1 -6 -6 v-10 a6 6 0 0 1 6 -6 Z"/>
@@ -500,61 +523,83 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
 
 <section id="work"><div class="in">
   <h2>Selected <em>work</em></h2>
-  <p class="center">Five projects, each with the question it answered. Open one for the full case study.</p>
-  <div class="work">
-    <a class="proj p-glad" href="projects/clorox-glad/">
+  <p class="center">Each project starts with the question it answered. Pick an area, then open a project for the full case study.</p>
+  <div class="tabs work-tabs" role="group" aria-label="Filter projects by area">
+    <button type="button" data-filter="all" aria-pressed="true">All<span class="n"></span></button>
+    <button type="button" data-filter="data" aria-pressed="false">Data &amp; statistics<span class="n"></span></button>
+    <button type="button" data-filter="strategy" aria-pressed="false">Strategy &amp; finance<span class="n"></span></button>
+    <button type="button" data-filter="tools" aria-pressed="false">Tools &amp; automation<span class="n"></span></button>
+  </div>
+  <div class="work" aria-live="polite">
+    <a class="proj p-glad" data-area="strategy" href="projects/clorox-glad/">
       <div class="pic"><img src="projects/clorox-glad/img/sop-24-month-sheet.png" alt="Excel S&amp;OP plan from the Glad NeutralAir model" loading="lazy"></div>
       <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M22 52V16a8 8 0 0 1 16 0v30a5 5 0 0 1-10 0V20" fill="none" stroke="#1c2541" stroke-width="3" stroke-linecap="round" transform="rotate(20 32 32)"/></svg>
       <div class="paper"><span class="tab">Product strategy and P&amp;L</span>
         <h3>Glad NeutralAir</h3><p>Could Glad launch a premium, fragrance-free odor-control trash bag in Canada, and would it pay off?</p>
         <div class="stat"><b>$7.49M</b><span>Year 4 revenue, profitable from Year 2</span></div><span class="go">Read the case study</span></div>
     </a>
-    <a class="proj p-ad" href="projects/ad-impact/">
+    <a class="proj p-ad alt" data-area="data" href="projects/ad-impact/">
       <div class="pic"><img src="projects/ad-impact/img/lift_by_day.png" alt="Chart of conversion lift by day with confidence intervals" loading="lazy"></div>
       <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><circle cx="27" cy="27" r="14" fill="#fbf6ec" stroke="#1c2541" stroke-width="3"/><path d="M37 37l14 14" stroke="#1c2541" stroke-width="5" stroke-linecap="round"/></svg>
       <div class="paper"><span class="tab">A/B testing and statistics</span>
         <h3>Ad Impact</h3><p>Did the ads actually cause more purchases, or would those people have bought anyway?</p>
         <div class="stat"><b>+43%</b><span>conversion vs a PSA control, 588K users</span></div><span class="go">Read the case study</span></div>
     </a>
-    <a class="proj p-bid" href="projects/bid-board/">
+    <a class="proj p-bid" data-area="tools" href="projects/bid-board/">
       <div class="pic"><div class="term"><span class="c"># compare quotes over 12 or 36 months</span><br>python compare.py quotes 12<br>python compare.py quotes 36</div></div>
       <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 30c-8-10-20-12-20-4s12 8 20 4c8 4 20 4 20-4s-12-6-20 4zM32 30l-8 18M32 30l8 18" fill="#fbf6ec" stroke="#1c2541" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>
       <div class="paper"><span class="tab">Analytics tool</span>
         <h3>bid-board</h3><p>Which vendor is really cheapest once setup fees, monthly fees and contract length are counted?</p>
         <div class="stat"><b>24</b><span>hand-checked tests run on every push</span></div><span class="go">Read the case study</span></div>
     </a>
-    <a class="proj p-mac" href="projects/mac-lipstick/">
+    <a class="proj p-mac alt" data-area="strategy data" href="projects/mac-lipstick/">
       <div class="pic"><div class="swatch"><i style="background:#f1c9c0"></i><i style="background:#c98f7e"></i><i style="background:#b5655b"></i><i style="background:#c0283c"></i><i style="background:#a3122a"></i><i style="background:#4a1420"></i></div></div>
       <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="22" y="30" width="20" height="24" rx="2" fill="#fbf6ec" stroke="#1c2541" stroke-width="3"/><path d="M25 30V18l14-8v20" fill="#a3122a" stroke="#1c2541" stroke-width="3" stroke-linejoin="round"/></svg>
       <div class="paper"><span class="tab">Market research</span>
         <h3>MAC lip products</h3><p>Where is the premium lipstick market growing, and how does MAC compare with its rivals?</p>
         <div class="stat"><b>&minus;9.9%</b><span>revenue change at MAC's parent since 2023</span></div><span class="go">Read the case study</span></div>
     </a>
-    <a class="proj p-senic" href="https://riasaxena51.github.io/senic-hospital-analysis/">
+    <a class="proj p-senic" data-area="data" href="https://riasaxena51.github.io/senic-hospital-analysis/">
       <div class="pic"><img src="assets/senic-scatter.webp" alt="Scatter plots of hospital length of stay against hospital characteristics" loading="lazy"></div>
       <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="14" y="14" width="36" height="36" rx="6" fill="#fbf6ec" stroke="#1c2541" stroke-width="3"/><path d="M32 22v20M22 32h20" stroke="#2e5eaa" stroke-width="5" stroke-linecap="round"/></svg>
       <div class="paper"><span class="tab">Regression and ANOVA</span>
         <h3>SENIC hospitals</h3><p>Which hospital characteristics go with longer patient stays, across 113 U.S. hospitals?</p>
         <div class="stat"><b>58%</b><span>of the variation in length of stay explained</span></div><span class="go">Explore the analysis</span></div>
     </a>
-  </div>
+
+    <a class="proj p-erd alt" data-area="data tools" href="projects/erd-grader/">
+      <div class="pic"><img src="projects/erd-grader/img/detect_test.webp" alt="An ER diagram with each entity, relationship and attribute boxed by the detector" loading="lazy"></div>
+      <svg class="icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="10" y="16" width="20" height="14" fill="#fbf6ec" stroke="#1c2541" stroke-width="3"/><path d="M44 14l10 9-10 9-10-9z" fill="#f5c542" stroke="#1c2541" stroke-width="3" stroke-linejoin="round"/><path d="M30 23h4" stroke="#1c2541" stroke-width="3"/><path d="M14 44l7 7 14-14" fill="none" stroke="#2e5eaa" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="paper"><span class="tab">Computer vision and ML</span>
+        <h3>ERD Grade Predictor</h3><p>Can a model read students&rsquo; database diagrams and pre-grade them for a TA?</p>
+        <div class="stat"><b>16/16</b><span>planted grading slips caught, 2 false alarms in 184</span></div><span class="go">Read the case study</span></div>
+    </a>  </div>
 </div></section>
 <section class="toolbox" id="toolbox"><div class="in">
   <p class="eyebrow">Toolbox</p>
   <h2 class="tb-h">What I <em>use</em>, and for what</h2>
   <div class="tb-wrap">
-    <div class="tb-groups"><div class="tb-group"><div class="tb-gh"><h3>Programming</h3><p>Writing the code behind analyses, tools and apps.</p></div><div class="tb-row"><button type="button" class="tool t-sky" data-cat="Programming" data-for="Analysis scripts, statistical tests and small tools, from loading raw data to the final number." data-use="A/B test statistics for Ad Impact, the quote reader and vendor scoring in bid-board, and the SEC data pipeline for the MAC benchmark." data-links="Ad Impact::projects/ad-impact/|bid-board::projects/bid-board/|MAC benchmark::projects/mac-lipstick/"><span class="mono">Py</span><span class="nm">Python</span></button><button type="button" class="tool t-sky" data-cat="Programming" data-for="Joining, cleaning and summarizing data so every number traces back to a query." data-use="The METransport data model at MetLife (4 related tables and joins), and DuckDB queries with window functions and CTEs for the MAC benchmark." data-links="MAC benchmark::projects/mac-lipstick/"><span class="mono">SQL</span><span class="nm">SQL</span></button><button type="button" class="tool t-sky" data-cat="Programming" data-for="Interactive pages and tools that run in the browser with nothing to install." data-use="bid-board’s no-install web version, tested against the same cases as the Python code, and this website." data-links="bid-board::projects/bid-board/"><span class="mono">JS</span><span class="nm">JavaScript</span></button><button type="button" class="tool t-sky" data-cat="Programming" data-for="Low-level programming: memory, processes and how computers actually run code." data-use="Building a Unix shell and a C compiler from scratch at Purdue." data-links=""><span class="mono">C</span><span class="nm">C</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>Statistics & machine learning</h3><p>Testing whether a result is real, and how big it is.</p></div><div class="tb-row"><button type="button" class="tool t-pink" data-cat="Statistics &amp; machine learning" data-for="Cleaning, reshaping and joining data before any analysis." data-use="Preparing ~588K users for the Ad Impact test and 113 hospitals for the SENIC study." data-links="Ad Impact::projects/ad-impact/|SENIC hospitals::https://riasaxena51.github.io/senic-hospital-analysis/"><span class="mono">Np</span><span class="nm">pandas &amp; NumPy</span></button><button type="button" class="tool t-pink" data-cat="Statistics &amp; machine learning" data-for="Hypothesis tests, confidence intervals, regression and ANOVA." data-use="The significance tests and logistic regression in Ad Impact, and the regression and ANOVA models in the SENIC study." data-links="Ad Impact::projects/ad-impact/|SENIC hospitals::https://riasaxena51.github.io/senic-hospital-analysis/"><span class="mono">St</span><span class="nm">SciPy &amp; statsmodels</span></button><button type="button" class="tool t-pink" data-cat="Statistics &amp; machine learning" data-for="Building and evaluating predictive models: splits, cross-validation and error metrics." data-use="Part of my Python toolkit for modeling work." data-links=""><span class="mono">Sk</span><span class="nm">scikit-learn</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>BI & reporting</h3><p>Turning analysis into something a decision-maker can read in a minute.</p></div><div class="tb-row"><button type="button" class="tool t-butter" data-cat="BI &amp; reporting" data-for="KPI dashboards and reports on top of modeled data." data-use="KPI reports from my Fabric pricing and weather pipeline, and a Power BI migration proposal at GyanSys." data-links=""><span class="mono">BI</span><span class="nm">Power BI</span></button><button type="button" class="tool t-butter" data-cat="BI &amp; reporting" data-for="Interactive dashboards for comparing companies and trends." data-use="The beauty-company benchmark dashboard embedded in the MAC case study." data-links="MAC benchmark::projects/mac-lipstick/"><span class="mono">Tb</span><span class="nm">Tableau</span></button><button type="button" class="tool t-butter" data-cat="BI &amp; reporting" data-for="Financial models with live formulas, scenarios and VBA macros." data-use="The Glad four-year P&amp;L and 24-month S&amp;OP plan, the MAC convenience-entry model, and cost scenarios at GyanSys." data-links="Clorox Glad::projects/clorox-glad/|MAC benchmark::projects/mac-lipstick/"><span class="mono">Xl</span><span class="nm">Excel</span></button><button type="button" class="tool t-butter" data-cat="BI &amp; reporting" data-for="Executive decks that lead with the recommendation." data-use="The Power BI migration proposal at GyanSys and the Clorox Glad executive presentation." data-links="Clorox Glad::projects/clorox-glad/"><span class="mono">Pp</span><span class="nm">PowerPoint</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>Data engineering & cloud</h3><p>Getting data from its source into a shape analysts can trust.</p></div><div class="tb-row"><button type="button" class="tool t-sky" data-cat="Data engineering &amp; cloud" data-for="Lakehouse pipelines with Bronze, Silver and Gold layers." data-use="A pricing and weather pipeline with REST API ingestion (a GyanSys training project)." data-links=""><span class="mono">Fb</span><span class="nm">Microsoft Fabric</span></button><button type="button" class="tool t-sky" data-cat="Data engineering &amp; cloud" data-for="Transforming data at scale inside Fabric notebooks." data-use="Joining 559 pricing records with ~3,377 weather observations across 92 locations." data-links=""><span class="mono">Ps</span><span class="nm">PySpark</span></button><button type="button" class="tool t-sky" data-cat="Data engineering &amp; cloud" data-for="Fast SQL on local files, with no database server to set up." data-use="Loading SEC filings and running the benchmark queries for the MAC case study." data-links="MAC benchmark::projects/mac-lipstick/"><span class="mono">Dk</span><span class="nm">DuckDB</span></button><button type="button" class="tool t-sky" data-cat="Data engineering &amp; cloud" data-for="Core cloud data services and how they fit together." data-use="Microsoft Certified: Azure Data Fundamentals (DP-900)." data-links=""><span class="mono">Az</span><span class="nm">Azure</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>Apps, AI & delivery</h3><p>Shipping working tools, and using AI to get there faster.</p></div><div class="tb-row"><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="Building AI agents that act inside business systems." data-use="A working AI agent for ~2,000 monthly SAP IT tickets at GyanSys, built in 2 days." data-links=""><span class="mono">Jo</span><span class="nm">SAP Joule Studio</span></button><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="Connecting an agent to a live ticketing system." data-use="The live integration that let my SAP Joule agent read and update IT tickets." data-links=""><span class="mono">Sn</span><span class="nm">ServiceNow API</span></button><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="Full-stack web apps with role-based dashboards." data-use="METransport, MetLife’s internal booking system, with dashboards for 3 user roles." data-links=""><span class="mono">Ng</span><span class="nm">Angular &amp; ASP.NET</span></button><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="Quick Python web apps for non-technical users." data-use="bid-board’s optional upload screen." data-links="bid-board::projects/bid-board/"><span class="mono">Sl</span><span class="nm">Streamlit</span></button><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="AI-assisted coding to move faster on analysis and builds." data-use="Pre-sales and delivery work at GyanSys, and my own analysis projects." data-links=""><span class="mono">Cc</span><span class="nm">Claude Code &amp; Cursor</span></button><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="Version control, automated tests on every push, and publishing." data-use="GitHub Actions for bid-board’s tests, and this website on GitHub Pages." data-links="bid-board::projects/bid-board/"><span class="mono">Gh</span><span class="nm">Git &amp; GitHub</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>Finance & strategy</h3><p>The business questions the tools are there to answer.</p></div><div class="tb-row"><button type="button" class="tool t-butter" data-cat="Finance &amp; strategy" data-for="Estimating how big a market is and which slice is winnable." data-use="Sizing a $463.6M Canadian market for the Glad case and the convenience-channel opportunity for MAC." data-links="Clorox Glad::projects/clorox-glad/|MAC benchmark::projects/mac-lipstick/"><span class="mono">TAM</span><span class="nm">Market sizing</span></button><button type="button" class="tool t-butter" data-cat="Finance &amp; strategy" data-for="Revenue, cost and profit under best, base and worst cases." data-use="The Glad four-year P&amp;L (profitable from Year 2), the MAC entry scenarios, and 20–40% savings scenarios at GyanSys." data-links="Clorox Glad::projects/clorox-glad/|MAC benchmark::projects/mac-lipstick/"><span class="mono">P&amp;L</span><span class="nm">P&amp;L &amp; scenario models</span></button><button type="button" class="tool t-butter" data-cat="Finance &amp; strategy" data-for="Matching supply to forecast demand month by month." data-use="A 24-month sales and operations plan for the Glad launch." data-links="Clorox Glad::projects/clorox-glad/"><span class="mono">S&amp;OP</span><span class="nm">S&amp;OP planning</span></button><button type="button" class="tool t-butter" data-cat="Finance &amp; strategy" data-for="Comparing companies on growth, margins and scale from public filings." data-use="Estée Lauder, e.l.f. and peers from SEC data in the MAC case study." data-links="MAC benchmark::projects/mac-lipstick/"><span class="mono">Bm</span><span class="nm">Benchmarking</span></button></div></div></div>
-    <aside class="tb-card" aria-live="polite"><p class="tb-hint">hover or tap any tool</p><p class="tb-cat"></p><h3 class="tb-name"></h3><p class="tb-lbl">What it’s for</p><p class="tb-for"></p><p class="tb-lbl">Where I’ve used it</p><p class="tb-use"></p><p class="tb-links"></p></aside>
+    <div class="tb-groups"><div class="tb-group"><div class="tb-gh"><h3>Programming</h3><p>Writing the code behind analyses, tools and apps.</p></div><div class="tb-row"><button type="button" class="tool t-sky" data-cat="Programming" data-for="Analysis scripts, statistical tests and small tools, from loading raw data to the final number." data-use="A/B test statistics for Ad Impact, the quote reader and vendor scoring in bid-board, the SEC data pipeline for the MAC benchmark, and the whole ERD Grade Predictor." data-links="Ad Impact::projects/ad-impact/|bid-board::projects/bid-board/|MAC benchmark::projects/mac-lipstick/|ERD Grade Predictor::projects/erd-grader/"><span class="mono">Py</span><span class="nm">Python</span></button><button type="button" class="tool t-sky" data-cat="Programming" data-for="Joining, cleaning and summarizing data so every number traces back to a query." data-use="The METransport data model at MetLife (4 related tables and joins), and DuckDB queries with window functions and CTEs for the MAC benchmark." data-links="MAC benchmark::projects/mac-lipstick/"><span class="mono">SQL</span><span class="nm">SQL</span></button><button type="button" class="tool t-sky" data-cat="Programming" data-for="Interactive pages and tools that run in the browser with nothing to install." data-use="bid-board’s no-install web version, tested against the same cases as the Python code, and this website." data-links="bid-board::projects/bid-board/"><span class="mono">JS</span><span class="nm">JavaScript</span></button><button type="button" class="tool t-sky" data-cat="Programming" data-for="Low-level programming: memory, processes and how computers actually run code." data-use="Building a Unix shell and a C compiler from scratch at Purdue." data-links=""><span class="mono">C</span><span class="nm">C</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>Statistics & machine learning</h3><p>Testing whether a result is real, and building models that predict.</p></div><div class="tb-row"><button type="button" class="tool t-pink" data-cat="Statistics &amp; machine learning" data-for="Cleaning, reshaping and joining data before any analysis." data-use="Preparing ~588K users for the Ad Impact test and 113 hospitals for the SENIC study." data-links="Ad Impact::projects/ad-impact/|SENIC hospitals::https://riasaxena51.github.io/senic-hospital-analysis/"><span class="mono">Np</span><span class="nm">pandas &amp; NumPy</span></button><button type="button" class="tool t-pink" data-cat="Statistics &amp; machine learning" data-for="Hypothesis tests, confidence intervals, regression and ANOVA." data-use="The significance tests and logistic regression in Ad Impact, and the regression and ANOVA models in the SENIC study." data-links="Ad Impact::projects/ad-impact/|SENIC hospitals::https://riasaxena51.github.io/senic-hospital-analysis/"><span class="mono">St</span><span class="nm">SciPy &amp; statsmodels</span></button><button type="button" class="tool t-pink" data-cat="Statistics &amp; machine learning" data-for="Building and evaluating predictive models: splits, cross-validation and error metrics." data-use="Ridge regression, chosen by 5-fold cross-validation, that predicts ERD grades within 0.42 points of the TA." data-links="ERD Grade Predictor::projects/erd-grader/"><span class="mono">Sk</span><span class="nm">scikit-learn</span></button><button type="button" class="tool t-pink" data-cat="Statistics &amp; machine learning" data-for="Finding objects in images and reading the text inside them." data-use="The ERD Grade Predictor: a detector fine-tuned to find entities and relationships, then OCR to read their labels. On my CS 473 team I ran the training and wrote the OCR." data-links="ERD Grade Predictor::projects/erd-grader/"><span class="mono">Yo</span><span class="nm">YOLOv8 &amp; EasyOCR</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>BI & reporting</h3><p>Turning analysis into something a decision-maker can read in a minute.</p></div><div class="tb-row"><button type="button" class="tool t-butter" data-cat="BI &amp; reporting" data-for="KPI dashboards and reports on top of modeled data." data-use="KPI reports from my Fabric pricing and weather pipeline, and a Power BI migration proposal at GyanSys." data-links=""><span class="mono">BI</span><span class="nm">Power BI</span></button><button type="button" class="tool t-butter" data-cat="BI &amp; reporting" data-for="Interactive dashboards for comparing companies and trends." data-use="The beauty-company benchmark dashboard embedded in the MAC case study." data-links="MAC benchmark::projects/mac-lipstick/"><span class="mono">Tb</span><span class="nm">Tableau</span></button><button type="button" class="tool t-butter" data-cat="BI &amp; reporting" data-for="Financial models with live formulas, scenarios and VBA macros." data-use="The Glad four-year P&amp;L and 24-month S&amp;OP plan, the MAC convenience-entry model, and cost scenarios at GyanSys." data-links="Clorox Glad::projects/clorox-glad/|MAC benchmark::projects/mac-lipstick/"><span class="mono">Xl</span><span class="nm">Excel</span></button><button type="button" class="tool t-butter" data-cat="BI &amp; reporting" data-for="Executive decks that lead with the recommendation." data-use="The Power BI migration proposal at GyanSys and the Clorox Glad executive presentation." data-links="Clorox Glad::projects/clorox-glad/"><span class="mono">Pp</span><span class="nm">PowerPoint</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>Data engineering & cloud</h3><p>Getting data from its source into a shape analysts can trust.</p></div><div class="tb-row"><button type="button" class="tool t-sky" data-cat="Data engineering &amp; cloud" data-for="Lakehouse pipelines with Bronze, Silver and Gold layers." data-use="A pricing and weather pipeline with REST API ingestion (a GyanSys training project)." data-links=""><span class="mono">Fb</span><span class="nm">Microsoft Fabric</span></button><button type="button" class="tool t-sky" data-cat="Data engineering &amp; cloud" data-for="Transforming data at scale inside Fabric notebooks." data-use="Joining 559 pricing records with ~3,377 weather observations across 92 locations." data-links=""><span class="mono">Ps</span><span class="nm">PySpark</span></button><button type="button" class="tool t-sky" data-cat="Data engineering &amp; cloud" data-for="Fast SQL on local files, with no database server to set up." data-use="Loading SEC filings and running the benchmark queries for the MAC case study." data-links="MAC benchmark::projects/mac-lipstick/"><span class="mono">Dk</span><span class="nm">DuckDB</span></button><button type="button" class="tool t-sky" data-cat="Data engineering &amp; cloud" data-for="Core cloud data services and how they fit together." data-use="Microsoft Certified: Azure Data Fundamentals (DP-900)." data-links=""><span class="mono">Az</span><span class="nm">Azure</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>Apps, AI & delivery</h3><p>Shipping working tools, and using AI to get there faster.</p></div><div class="tb-row"><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="Building AI agents that act inside business systems." data-use="A working AI agent for ~2,000 monthly SAP IT tickets at GyanSys, built in 2 days." data-links=""><span class="mono">Jo</span><span class="nm">SAP Joule Studio</span></button><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="Connecting an agent to a live ticketing system." data-use="The live integration that let my SAP Joule agent read and update IT tickets." data-links=""><span class="mono">Sn</span><span class="nm">ServiceNow API</span></button><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="Full-stack web apps with role-based dashboards." data-use="METransport, MetLife’s internal booking system, with dashboards for 3 user roles." data-links=""><span class="mono">Ng</span><span class="nm">Angular &amp; ASP.NET</span></button><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="Quick Python web apps for non-technical users." data-use="bid-board’s optional upload screen." data-links="bid-board::projects/bid-board/"><span class="mono">Sl</span><span class="nm">Streamlit</span></button><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="AI-assisted coding to move faster on analysis and builds." data-use="Pre-sales and delivery work at GyanSys, and my own analysis projects." data-links=""><span class="mono">Cc</span><span class="nm">Claude Code &amp; Cursor</span></button><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="Version control, automated tests on every push, and publishing." data-use="GitHub Actions for bid-board’s tests, and this website on GitHub Pages." data-links="bid-board::projects/bid-board/"><span class="mono">Gh</span><span class="nm">Git &amp; GitHub</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>Finance & strategy</h3><p>The business questions the tools are there to answer.</p></div><div class="tb-row"><button type="button" class="tool t-butter" data-cat="Finance &amp; strategy" data-for="Estimating how big a market is and which slice is winnable." data-use="Sizing a $463.6M Canadian market for the Glad case and the convenience-channel opportunity for MAC." data-links="Clorox Glad::projects/clorox-glad/|MAC benchmark::projects/mac-lipstick/"><span class="mono">TAM</span><span class="nm">Market sizing</span></button><button type="button" class="tool t-butter" data-cat="Finance &amp; strategy" data-for="Revenue, cost and profit under best, base and worst cases." data-use="The Glad four-year P&amp;L (profitable from Year 2), the MAC entry scenarios, and 20–40% savings scenarios at GyanSys." data-links="Clorox Glad::projects/clorox-glad/|MAC benchmark::projects/mac-lipstick/"><span class="mono">P&amp;L</span><span class="nm">P&amp;L &amp; scenario models</span></button><button type="button" class="tool t-butter" data-cat="Finance &amp; strategy" data-for="Matching supply to forecast demand month by month." data-use="A 24-month sales and operations plan for the Glad launch." data-links="Clorox Glad::projects/clorox-glad/"><span class="mono">S&amp;OP</span><span class="nm">S&amp;OP planning</span></button><button type="button" class="tool t-butter" data-cat="Finance &amp; strategy" data-for="Comparing companies on growth, margins and scale from public filings." data-use="Estée Lauder, e.l.f. and peers from SEC data in the MAC case study." data-links="MAC benchmark::projects/mac-lipstick/"><span class="mono">Bm</span><span class="nm">Benchmarking</span></button></div></div></div>
+    <aside class="tb-card" aria-live="polite"><p class="tb-hint">hover or tap a tool</p><p class="tb-cat"></p><h3 class="tb-name"></h3><p class="tb-lbl">What it’s for</p><p class="tb-for"></p><p class="tb-lbl">Where I’ve used it</p><p class="tb-use"></p><p class="tb-links"></p></aside>
   </div>
 </div></section>
 
 
-<section class="dance" id="dance"><div class="in"><div class="grid">
+<section class="dance" id="dance"><div class="in">
+  <h2 class="otc-h">Off the <em>clock</em></h2>
+  <p class="otc-lede">Dance, leading teams and giving back: the parts of my week that don&rsquo;t fit on a timesheet.</p>
+
+  <div class="tabs otc-tabs" role="tablist" aria-label="Off the clock">
+    <button type="button" role="tab" id="t-dance" aria-controls="p-dance" aria-selected="true">Dance</button>
+    <button type="button" role="tab" id="t-lead" aria-controls="p-lead" aria-selected="false" tabindex="-1">Leadership</button>
+    <button type="button" role="tab" id="t-eir" aria-controls="p-eir" aria-selected="false" tabindex="-1">Executive in Residence</button>
+  </div>
+  <div class="otc-panel" role="tabpanel" id="p-dance" aria-labelledby="t-dance">
+  
+  <div class="grid">
   <div class="txt">
-    <h2>Off the <em>clock</em></h2>
-    <p>When I&rsquo;m not in a spreadsheet, I&rsquo;m usually dancing. I&rsquo;m an avid dancer and a member of Purdue Raas, a competitive team that performs raas, the Gujarati folk dance with dandiya sticks.</p>
-    <p>Off stage, I ran the team&rsquo;s budget, fundraising, competition travel and social media. I was also featured as a dancer in an artist&rsquo;s music video on YouTube.</p>
-    <div class="chips"><span>Purdue Raas</span><span>National runner-up</span><span>Featured dancer</span></div>
+    <p>When I&rsquo;m not in a spreadsheet, I&rsquo;m usually dancing. I compete with Purdue Raas, a nationally competitive team that performs raas, the Gujarati folk dance with dandiya sticks.</p>
+    <p>I was also featured as a dancer in an artist&rsquo;s music video on YouTube.</p>
   </div>
   <figure class="polaroid" style="margin:0">
     <iframe src="https://www.youtube-nocookie.com/embed/96QJRF4FGoU" title="Music video featuring Ria Saxena as a dancer" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
@@ -568,15 +613,31 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
     <figure class="tall"><img src="assets/dance/stage-teal.webp" alt="Ria smiling mid-turn on stage in an orange and teal costume" loading="lazy" style="object-position:50% 40%"><figcaption>mid-spin, mid-smile</figcaption></figure>
     <figure class="tall"><img src="assets/dance/trophy.webp" alt="Ria holding a trophy outside the Harris Theater in Chicago at night" loading="lazy" style="object-position:50% 50%"><figcaption>bringing home the trophy</figcaption></figure>
   </div>
+  </div>
+  <div class="otc-panel" role="tabpanel" id="p-lead" aria-labelledby="t-lead" hidden>
+  <div class="lead-grid">
+    <article class="lead-card"><p class="lead-org">Purdue Raas Dance Team</p><h4>Treasurer &amp; Logistics Chair</h4><p>Managed the team&rsquo;s budget and fundraising, and planned competition logistics: transport, hotels and lodging, and team rosters. The team finished runner-up at the RAS National Championship.</p></article>
+    <article class="lead-card"><p class="lead-org">Purdue University</p><h4>Mentor</h4><p>Mentored freshmen and sophomores as they found their footing at Purdue, working with Purdue executives on their career development.</p></article>
+    <article class="lead-card"><p class="lead-org">Teach for India</p><h4>Educational Tutor</h4><p>Tutored underserved students in CBSE mathematics, tracking each student&rsquo;s progress, and contributed to a 10% increase in attendance.</p></article>
+  </div>
+  </div>
+  <div class="otc-panel" role="tabpanel" id="p-eir" aria-labelledby="t-eir" hidden>
+  <div class="eir">
+    <p class="lead-org">Executive in Residence Learning Community, Purdue</p>
+    <h4>Professional Mentor</h4>
+    <p>Co-led programming for 20 students on executive communication, LinkedIn branding and interview storytelling.</p>
+  </div>
+  </div>
+</div>
 </div></section>
 
 <section class="band"><div class="in">
   <h2 style="margin-bottom:44px">You might need me <em>if your team...</em></h2>
   <div class="notes">
-    <div class="card"><p>&ldquo;has a spreadsheet but needs a decision&rdquo;</p><small>Strategy, finance and FP&amp;A teams</small></div>
+    <div class="card"><p>&ldquo;has a spreadsheet but needs a decision&rdquo;</p><small>Strategy, FP&amp;A and business analytics teams</small></div>
     <div class="card"><p>&ldquo;wants to know if it worked, not just that sales went up&rdquo;</p><small>Marketing analytics, growth and experimentation teams</small></div>
-    <div class="card"><p>&ldquo;compares vendors by eye and hopes for the best&rdquo;</p><small>Procurement, operations and pricing teams</small></div>
-    <div class="card"><p>&ldquo;needs to size a market before it commits&rdquo;</p><small>Product strategy, market research and consumer insights teams</small></div>
+    <div class="card"><p>&ldquo;has the data but no dashboard anyone trusts&rdquo;</p><small>BI, reporting and data teams</small></div>
+    <div class="card"><p>&ldquo;needs a forecast it can plan supply and budget around&rdquo;</p><small>S&amp;OP, demand planning and FP&amp;A teams</small></div>
   </div>
   <div class="btns"><a class="btn" href="#contact">Let's talk</a></div>
 </div></section>
@@ -670,6 +731,22 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
   function go(){if(img.complete)place();else img.addEventListener('load',place,{once:true});}
   (document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go);
   var t;window.addEventListener('resize',function(){clearTimeout(t);t=setTimeout(place,120);});
+})();
+</script>
+<script>
+/* Off the clock: tabs. Work: filter by area. */
+(function(){
+  var tl=document.querySelector('.otc-tabs');
+  if(tl){var tabs=[].slice.call(tl.querySelectorAll('[role=tab]'));
+    function sel(t,focus){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;document.getElementById(x.getAttribute('aria-controls')).hidden=!on;});if(focus)t.focus();}
+    tabs.forEach(function(t,i){t.addEventListener('click',function(){sel(t)});
+      t.addEventListener('keydown',function(e){var j=e.key==='ArrowRight'?i+1:e.key==='ArrowLeft'?i-1:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;if(j===null)return;e.preventDefault();sel(tabs[(j+tabs.length)%tabs.length],true);});});}
+  var wf=document.querySelector('.work-tabs'),tiles=[].slice.call(document.querySelectorAll('.work .proj'));
+  if(wf){var btns=[].slice.call(wf.querySelectorAll('button'));
+    btns.forEach(function(b){var f=b.dataset.filter;b.querySelector('.n').textContent=f==='all'?tiles.length:tiles.filter(function(t){return t.dataset.area.split(' ').indexOf(f)>-1}).length;
+      b.addEventListener('click',function(){btns.forEach(function(x){x.setAttribute('aria-pressed',x===b)});
+        var vis=tiles.filter(function(t){var on=f==='all'||t.dataset.area.split(' ').indexOf(f)>-1;t.hidden=!on;return on;});
+        vis.forEach(function(t,i){t.classList.toggle('alt',i%2===1);t.classList.toggle('solo',i===vis.length-1&&vis.length%2===1);});});});}
 })();
 </script>
 </body>
