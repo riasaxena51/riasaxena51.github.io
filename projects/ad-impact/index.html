@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ad Impact case study | Ria Saxena</title>
-<meta name="description" content="An A/B test on about 588,000 users: did the ads cause more purchases? Conversion lift, confidence intervals, logistic regression and an honest list of limits.">
+<meta name="description" content="An A/B test on about 588,000 users: did the ads cause more purchases? Conversion lift, confidence intervals and logistic regression.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -72,7 +72,7 @@ h2[id]{scroll-margin-top:72px}
     </div>
   </div>
 </header>
-<nav class="toc" aria-label="Sections on this page"><div class="row"><a class="home" href="../../#work">&larr; All work</a><a href="#answer">Answer</a><a href="#setup">Setup</a><a href="#daily-lift">Daily lift</a><a href="#limits">Limits</a><a href="#how-it-s-built">How it’s built</a></div></nav>
+<nav class="toc" aria-label="Sections on this page"><div class="row"><a class="home" href="../../#work">&larr; All work</a><a href="#answer">Answer</a><a href="#setup">Setup</a><a href="#daily-lift">Daily lift</a><a href="#how-it-s-built">How it’s built</a></div></nav>
 
 
 <div class="in split">
@@ -124,16 +124,6 @@ h2[id]{scroll-margin-top:72px}
   </div>
 </section>
 
-<section class="limits">
-  <div class="in">
-    <h2 id="limits">What this doesn't show</h2>
-    <ul>
-      <li><b>The control saw a PSA, not nothing.</b> The result is ads compared with a PSA, not ads compared with no ad at all.</li>
-      <li><b>How users were assigned is unknown.</b> About 96% of users saw ads. If the groups weren't chosen at random, part of the lift could come from who was chosen. The two groups look alike on average exposure and time of day (24.8 ads on average in both, mean hour 14.3 vs 14.5), which is reassuring but not proof.</li>
-      <li><b>More ads, more sales is an association.</b> The number of ads a user saw is counted after the fact, and people who are already interested may simply see more ads.</li>
-    </ul>
-  </div>
-</section>
 
 <section>
   <div class="in">
