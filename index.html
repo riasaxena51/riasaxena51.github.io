@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ria Saxena | Think. Analyze. Build.</title>
-<meta name="description" content="Ria Saxena, Purdue Computer Science graduate with an Economics minor. Case studies in market sizing, financial modeling, A/B testing and analytics tools.">
+<title>Ria Saxena | Agentic AI, data and analytics</title>
+<meta name="description" content="Ria Saxena builds agentic AI tools with SAP Joule, grounded in data, statistics and machine learning. Purdue Computer Science graduate with an Economics minor.">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;1,600&family=Caveat:wght@500;600&family=Anton&family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,600&family=Caveat:wght@500;600&family=Anton&family=Instrument+Serif:ital@0;1&family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
   --cream:#fbf6ec; --sky:#cfe2f8; --blue:#2e5eaa; --navy:#1c2541;
@@ -144,12 +144,14 @@ section{padding:90px 0}
 h2{font-family:var(--serif);font-weight:400;font-size:clamp(40px,5vw,62px);line-height:1;text-align:center;margin:0 0 12px}
 h2 em{color:var(--blue)}
 .center{text-align:center;color:var(--ink-2);margin:0 auto 50px;max-width:52ch}
-.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
-.tabs button{all:unset;cursor:pointer;font-weight:600;font-size:15px;padding:9px 18px;border-radius:999px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);transition:background .15s ease,color .15s ease,transform .15s ease}
-.tabs button:hover{transform:translateY(-2px)}
-.tabs button[aria-selected="true"],.tabs button[aria-pressed="true"]{background:var(--navy);color:var(--cream)}
-.tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.tabs .n{font-weight:500;opacity:.65;margin-left:6px}
+.tabs{display:flex;flex-wrap:wrap;gap:12px;margin:0 0 34px}
+.tabs button{all:unset;cursor:pointer;font-weight:700;font-size:15px;padding:10px 18px;border-radius:6px;border:2px solid var(--navy);background:var(--tb,#fff);color:var(--navy);box-shadow:4px 4px 0 var(--navy);transition:transform .15s ease,box-shadow .15s ease,background .15s ease,color .15s ease}
+.tabs button:nth-of-type(4n+1){--tb:#cfe2f8}.tabs button:nth-of-type(4n+2){--tb:#fbe38e}.tabs button:nth-of-type(4n+3){--tb:#f6c7c0}.tabs button:nth-of-type(4n+4){--tb:#e4dcf3}
+.tabs button:hover{transform:translate(-2px,-2px) scale(1.06);box-shadow:7px 7px 0 var(--navy)}
+.tabs button[aria-selected="true"],.tabs button[aria-pressed="true"]{background:var(--navy);color:var(--cream);transform:translate(2px,2px);box-shadow:2px 2px 0 var(--navy)}
+.tabs button[aria-selected="true"]:hover,.tabs button[aria-pressed="true"]:hover{transform:translate(0,0) scale(1.03);box-shadow:4px 4px 0 var(--navy)}
+.tabs button:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+.tabs .n{font-weight:600;opacity:.7;margin-left:6px}
 .work-tabs{justify-content:center;margin-top:26px}
 [role="tabpanel"][hidden]{display:none}
 @media (prefers-reduced-motion:reduce){.tabs button{transition:none}}
@@ -264,7 +266,56 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
 @media (prefers-reduced-motion:reduce){.ticker .track{animation:none}html{scroll-behavior:auto}}
 
 /* off the clock */
-.dance{background:#fbe7e3;border-top:1.5px solid var(--navy)}
+.dance{background-color:#f8ebe6;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%231c2541' stroke-opacity='.07' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M22 30 L54 62 M54 30 L22 62'/%3E%3Cpath d='M128 112 L156 140 M156 112 L128 140'/%3E%3C/g%3E%3Cg fill='%23d9a21b' fill-opacity='.15'%3E%3Cpath d='M130 30 l4 10 10 4 -10 4 -4 10 -4 -10 -10 -4 10 -4z'/%3E%3Cpath d='M40 128 l3 7 7 3 -7 3 -3 7 -3 -7 -7 -3 7 -3z'/%3E%3C/g%3E%3Cg fill='%232e5eaa' fill-opacity='.09'%3E%3Ccircle cx='92' cy='88' r='4'/%3E%3Ccircle cx='170' cy='70' r='3'/%3E%3Ccircle cx='80' cy='166' r='3'/%3E%3C/g%3E%3C/svg%3E");background-size:180px 180px;border-top:1.5px solid var(--navy)}
+.dance-h{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(28px,2.8vw,36px);line-height:1.1;margin:0 0 14px;color:var(--navy)}
+.dance .txt{background:#fff;border:2px solid var(--navy);border-radius:8px;box-shadow:7px 7px 0 var(--navy);padding:26px 28px 22px}
+.dance .txt p{font-size:16.5px;line-height:1.62}
+.dance .grid{max-width:1080px;grid-template-columns:1fr 1fr;gap:52px}
+.dance .polaroid{max-width:520px;width:100%;justify-self:center}
+.dance .gallery{max-width:720px;margin-left:auto;margin-right:auto;gap:24px 20px}
+.dance .gallery figcaption{font-size:19px}
+.otc-head{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.otc-head .otc-h{margin:0}
+.otc-note{font-family:"Caveat",cursive;font-size:clamp(26px,3vw,34px);color:var(--ink-2);transform:rotate(-4deg);margin-bottom:4px}
+.otc-arrow{width:78px;height:60px;fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;align-self:flex-start;margin:18px 0 0 -8px}
+.otc-lede{margin-top:14px}
+.otc-tabs{margin-bottom:46px}
+.otc-ink{display:none}
+.stories{display:flex;flex-direction:column;gap:64px}
+.story{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:center}
+.story.flip .osnap{order:2}
+.osnap{margin:0;background:#fff;padding:12px 12px 8px;box-shadow:0 16px 32px rgba(28,37,65,.16);transform:rotate(-2deg);position:relative;max-width:440px;justify-self:end;width:100%}
+.story.flip .osnap{transform:rotate(2deg);justify-self:start}
+.osnap::before{content:"";position:absolute;top:-13px;left:50%;width:92px;height:26px;margin-left:-46px;background:rgba(245,197,66,.62);transform:rotate(-3deg);z-index:2}
+.osnap img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.osnap .dd{display:block;width:100%;height:auto;background:var(--cream);color:var(--navy)}
+.osnap .dd .ln{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.osnap .dd .thin{stroke-width:1.4;opacity:.8}.osnap .dd .gold{stroke:#d9a21b}
+.osnap figcaption{font-family:"Caveat",cursive;font-size:23px;line-height:1.15;text-align:center;color:var(--navy);padding:8px 0 2px}
+.osnap .stack{position:relative}
+.osnap .stack+figcaption{text-align:left;padding-left:6px;padding-right:38%}
+.osnap .stack img.back{position:absolute;width:38%;aspect-ratio:3/4;right:-26px;bottom:-34px;border:8px solid #fff;box-shadow:0 10px 22px rgba(28,37,65,.2);transform:rotate(6deg)}
+.st-txt{max-width:54ch;background:var(--bx,#fff);border:2px solid var(--navy);border-radius:8px;box-shadow:7px 7px 0 var(--navy);padding:26px 28px 24px}
+.story:nth-child(3n+1) .st-txt{--bx:#f3eadb}.story:nth-child(3n+2) .st-txt{--bx:#cfe2f8}.story:nth-child(3n+3) .st-txt{--bx:#fff}
+.st-kicker{display:inline-block;margin:0 0 12px;font-size:12.5px;font-weight:700;letter-spacing:.02em;background:var(--navy);color:var(--cream);padding:4px 10px;border-radius:4px}
+.st-txt h4{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:clamp(26px,2.6vw,34px);line-height:1.1;margin:0 0 12px;color:var(--navy)}
+.st-txt p{margin:0 0 12px;font-size:16.5px;line-height:1.6}
+.st-stat{display:flex;align-items:baseline;gap:12px;margin-top:16px;padding-top:14px;border-top:2px dashed rgba(28,37,65,.35)}
+.st-stat b{font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:42px;line-height:1;color:var(--navy)}
+.st-stat span{font-size:14.5px;color:var(--navy)}
+.eir-intro{font-size:17px;max-width:62ch;margin:-20px 0 40px}
+@media (max-width:860px){
+  .story,.story.flip{grid-template-columns:1fr;gap:26px}
+  .story.flip .osnap{order:0}
+  .osnap,.story.flip .osnap{justify-self:center;max-width:360px;transform:rotate(-1.5deg)}
+  .osnap .stack img.back{right:-10px;bottom:-24px;width:34%}
+  .osnap .stack+figcaption{padding-top:30px;text-align:left}
+  .otc-tabs{gap:10px}
+  .otc-tabs button{font-size:14px;padding:9px 12px}
+  .stories{gap:56px}
+}
+@media (prefers-reduced-motion:reduce){.osnap,.story.flip .osnap{transform:none}}
+
 .otc-h{text-align:left;margin-bottom:10px}
 .otc-lede{font-size:18px;max-width:60ch;margin:0 0 26px;color:var(--ink-2)}
 .otc-panel{animation:otcIn .25s ease}
@@ -274,10 +325,16 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
 .otc-sub:first-of-type{margin-top:0}
 .lead-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .lead-card,.eir{background:#fff;border:1.5px solid var(--navy);border-radius:22px;padding:24px 24px 22px;box-shadow:6px 6px 0 var(--navy)}
+.lc-pic{margin:-8px -8px 16px;position:relative}
+.lc-pic img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:14px;border:1.5px solid var(--navy)}
+.lc-pic.two{display:grid;grid-template-columns:2fr 1fr;gap:8px}
+.lc-pic.two img{aspect-ratio:auto;height:100%;min-height:0}
+.lc-pic.two figcaption{grid-column:1/-1}
+.lc-pic figcaption{font-family:"Caveat",cursive;font-size:20px;line-height:1.15;color:var(--navy);margin-top:6px}
 .lead-card h4,.eir h4{font-family:var(--serif);font-weight:400;font-size:27px;line-height:1.1;margin:2px 0 10px;color:var(--navy)}
 .lead-card p:last-child,.eir p:last-child{margin:0;line-height:1.55}
 .lead-org{margin:0;font-size:13.5px;font-weight:700;color:var(--blue)}
-.eir{max-width:640px}
+.eir-intro{font-size:17px;max-width:62ch;margin:0 0 20px}
 @media (max-width:860px){.lead-grid{grid-template-columns:1fr}}
 
 .dance .grid{display:grid;grid-template-columns:1fr 1.15fr;gap:60px;align-items:center}
@@ -330,7 +387,7 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
 .jr-text ul{text-align:left}
 .jr-text ul li{padding-left:18px;position:relative}
 .jr-text ul li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--sun);border:1.5px solid var(--navy)}
-.jr-item:not(.flip) .jr-text .jr-stack{margin:12px 0 0;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.4;color:var(--blue)}
+.jr-text .jr-stack{margin:12px 0 0;font-family:var(--serif);font-style:italic;font-size:18px;line-height:1.4;color:var(--blue)}
 .jr-pic{background:#fff;padding:12px 12px 6px;border-radius:6px;box-shadow:0 14px 28px rgba(28,37,65,.14);width:min(330px,100%);transform:rotate(2.5deg);position:relative}
 .jr-item.flip .jr-pic{transform:rotate(-2.5deg)}
 .jr-pic::before{content:"";position:absolute;top:-12px;left:50%;width:86px;height:24px;margin-left:-43px;background:rgba(245,197,66,.6);transform:rotate(-4deg)}
@@ -439,7 +496,7 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
     </g></svg>
     <img class="me" src="assets/ria-cutout.webp" alt="Ria Saxena in her Purdue graduation gown and gold stole" width="1717" height="1127">
     <h1 id="hi-title" class="name" aria-label="Ria Saxena"><span aria-hidden="true"><span class="ch">R</span><span class="ch">I</span><span class="ch">A</span><span class="ch sp"> </span><span class="ch">S</span><span class="ch">A</span><span class="ch">X</span><span class="ch">E</span><span class="ch">N</span><span class="ch">A</span></span><i class="bl" aria-hidden="true"></i></h1>
-    <div class="role"><p class="tag">Think. Analyze. Build.</p><p class="line">Using technology and business insight to turn ideas into practical solutions.</p></div>
+    <div class="role"><p class="tag">Think. Analyze. Build.</p><p class="line">I build agentic AI tools with SAP Joule, and ground them in data, statistics and machine learning.</p></div>
   </div>
     <a class="scrollcue" href="#about"><span>scroll to read more</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
 </section>
@@ -448,10 +505,10 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
 <section class="stripes" id="about"><div class="in">
   <div class="scallop-wrap"><div class="scallop">
     <h2>About <em>me</em></h2>
-    <p>I'm a business and data analyst. I studied Computer Science with an Economics minor at Purdue, and the work I enjoy most sits where a business question meets the data that can answer it.</p>
-    <p>Most of my projects start with a decision someone has to make: will a new product pay off, did an ad campaign actually work, which vendor is really the cheapest? I size the market, build the model or run the test, and turn the result into a clear recommendation.</p>
-    <p>I'm as happy building the tool as using one, from Excel models and Power BI dashboards to Python analyses, small apps and AI agents that take repetitive work off people's plates.</p>
-    <p>And I always say what the data can't tell you, so the people deciding know how far to trust it.</p>
+    <p>I build AI agents that do real work inside business systems. At GyanSys I design them in SAP Joule Studio. My first one takes on an SAP IT support desk that handles about 2,000 tickets a month, and it went from idea to a working agent, connected live to ServiceNow, in two days.</p>
+    <p>An agent is only worth deploying if the numbers behind it hold up, and that is where my background comes in. I studied Computer Science with an Economics minor at Purdue, so before I build anything I size the problem: what it costs today, what it could save, and how we will know it worked.</p>
+    <p>The same mix runs through my projects: statistics that tell whether an ad campaign really worked, a machine learning model that reads and pre-grades database diagrams, and financial models that show when a new product pays off.</p>
+    <p>And I always say what the data can&rsquo;t tell you, so the people deciding know how far to trust it.</p>
     <div class="btns"><a class="btn fill" href="#work">See my work</a><a class="btn" href="mailto:rxena51@gmail.com">Email me</a></div>
   </div></div>
 </div></section>
@@ -466,7 +523,7 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
   <div class="jr-head"><h2>My <em>journey</em></h2><span class="jr-sofar">(so far)</span><svg class="jr-arrow" viewBox="0 0 120 90" aria-hidden="true"><path d="M8 10 C40 2 70 14 66 36 C62 56 34 52 40 36 C46 20 80 26 92 52 C98 64 100 72 100 80"/><path d="M90 70 L100 82 L108 68"/></svg></div>
   <ol class="jr-list">
     <li class="jr-item">
-      <div class="jr-text"><p class="jr-year">2022</p><h3 class="jr-title">Boiler up!</h3><p class="jr-role">Started at Purdue University</p><p class="jr-meta">BS Computer Science, Minor in Economics<br>Aug 2022, West Lafayette, IN</p><p>I came to Purdue for computer science and added economics to understand the business side of what I build. Outside class I danced with Purdue Raas, where I later ran the budget, fundraising and competition travel as Treasurer, and I mentored freshmen and sophomores as they found their footing.</p></div>
+      <div class="jr-text"><p class="jr-year">2022</p><h3 class="jr-title">Boiler up!</h3><p class="jr-role">Started at Purdue University</p><p class="jr-meta">BS Computer Science, Minor in Economics<br>Aug 2022, West Lafayette, IN</p><p>I came for computer science and added economics because I wanted to understand why the things I build matter to a business. The classes that stuck with me were Data Mining &amp; Machine Learning, Intro to AI and Statistics: the first hints of where I&rsquo;d end up.</p><p>Outside class, Purdue Raas gave me a team, a stage and, eventually, the budget and the travel spreadsheets.</p></div>
       <span class="jr-dot" aria-hidden="true"></span>
       <figure class="jr-pic"><svg class="dd" viewBox="0 0 240 180" aria-hidden="true"><defs><filter id="rj1"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#rj1)"><path class="ln" d="M40 30 V160"/><path class="ln" d="M40 34 L150 58 L40 86 Z"/>
 <path class="ln" d="M62 48 v26 M62 48 h10 a7 7 0 0 1 0 14 h-10"/>
@@ -476,7 +533,7 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
 <path class="ln thin gold" d="M176 50 l4 4 M196 40 l4 4 M206 66 l4 4"/></g></svg><figcaption>where it all started</figcaption></figure>
     </li>
     <li class="jr-item flip">
-      <div class="jr-text"><p class="jr-year">2024</p><h3 class="jr-title">Running the Union</h3><p class="jr-role">Building Manager, Purdue Memorial Union</p><p class="jr-meta">Mar 2024 – May 2026, West Lafayette, IN</p><p>I ran shifts at the heart of campus as the first point of contact for guests, visitors and event clients. I directed 2–5 staff per shift, coordinated 4+ departments and led emergency response as crisis lead.</p><p>Room setups, schedule changes and last-minute requests all came through me, and I solved them on the spot.</p></div>
+      <div class="jr-text"><p class="jr-year">2024</p><h3 class="jr-title">Running the Union</h3><p class="jr-role">Building Manager, Purdue Memorial Union</p><p class="jr-meta">Mar 2024 &ndash; May 2026, West Lafayette, IN</p><p>My crash course in operations. On any shift I was the person guests, visitors and event clients found first, with 2&ndash;5 staff to direct and 4+ departments to keep in sync.</p><p>Room setups, schedule changes, last-minute requests and the occasional emergency, where I was crisis lead: you learn quickly to make a call and own it.</p></div>
       <span class="jr-dot" aria-hidden="true"></span>
       <figure class="jr-pic"><svg class="dd" viewBox="0 0 240 180" aria-hidden="true"><defs><filter id="rj2"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="2"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#rj2)"><g transform="translate(14,22) scale(.95)"><path class="ln" d="M0 140 V60 L44 36 L88 60 V140"/><path class="ln" d="M88 76 H148 V140"/><path class="ln" d="M88 76 L118 58 L148 76"/>
 <path class="ln" d="M28 60 V18 H60 V60"/><path class="ln thin" d="M28 18 v-7 h6 v7 h7 v-7 h6 v7 h7 v-7 h6 v7"/>
@@ -488,7 +545,17 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
 <path class="ln thin" d="M196 70 c0 -10 16 -10 16 0 v22 h-16 Z M204 64 v-8 M199 78 h10"/></g></svg><figcaption>Purdue Memorial Union</figcaption></figure>
     </li>
     <li class="jr-item">
-      <div class="jr-text"><p class="jr-year">2025</p><h3 class="jr-title">A summer in New Delhi</h3><p class="jr-role">Software Engineering Intern, MetLife</p><p class="jr-meta">Jun – Aug 2025, New Delhi, India</p><p>I built METransport, MetLife’s internal transport booking system, which supports 1,000+ daily bookings across 10+ workflows. I designed its data model (4 related tables tracking who booked, which route and which driver), automated the business rules and built dashboards for 3 user roles.</p><p class="jr-stack">Tools: Angular, ASP.NET Core and SQL</p></div>
+      <div class="jr-text"><p class="jr-year">2024&ndash;26</p><h3 class="jr-title">Always learning</h3><p class="jr-role">Courses and certifications</p><p class="jr-meta">Alongside school and work</p><p>Some of my most useful skills came from outside the syllabus. I earned the Google Data Analytics Professional Certificate in 2024, then Microsoft&rsquo;s Azure Data Fundamentals (DP-900).</p><p>At GyanSys I completed Microsoft Fabric training in data pipelines and PySpark, and built a pricing and weather pipeline with Bronze, Silver and Gold layers, REST API ingestion and Power BI reports on top.</p><p class="jr-stack">Tools: Microsoft Fabric, PySpark, REST APIs and Power BI</p></div>
+      <span class="jr-dot" aria-hidden="true"></span>
+      <figure class="jr-pic"><svg class="dd" viewBox="0 0 240 180" aria-hidden="true"><defs><filter id="rj5"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="5"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#rj5)">
+<path class="ln" d="M34 34 h150 v100 h-150 Z"/><path class="ln thin" d="M44 44 h130 v80 h-130 Z"/>
+<path class="ln thin" d="M66 66 h86 M76 82 h66 M86 98 h46"/>
+<circle class="ln gold" cx="176" cy="132" r="18"/><path class="ln gold" d="M166 148 l-6 22 l12 -6 l6 10 l4 -22 M186 148 l6 22 l-12 -6"/>
+<path class="ln thin gold" d="M170 132 l5 5 l9 -10"/>
+<path class="ln" d="M24 162 h76 M40 154 h60 v8"/></g></svg><figcaption>certified, and still collecting</figcaption></figure>
+    </li>
+    <li class="jr-item flip">
+      <div class="jr-text"><p class="jr-year">2025</p><h3 class="jr-title">A summer in New Delhi</h3><p class="jr-role">Software Engineering Intern, MetLife</p><p class="jr-meta">Jun &ndash; Aug 2025, New Delhi, India</p><p>The first time I shipped software people relied on every day. METransport is MetLife&rsquo;s internal transport booking system, now handling 1,000+ bookings a day across 10+ workflows.</p><p>I designed the data model behind it (who booked, which route, which driver), automated the business rules, and built dashboards for 3 kinds of users.</p><p class="jr-stack">Tools: Angular, ASP.NET Core and SQL</p></div>
       <span class="jr-dot" aria-hidden="true"></span>
       <figure class="jr-pic"><svg class="dd" viewBox="0 0 240 180" aria-hidden="true"><defs><filter id="rj3"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#rj3)"><path class="ln" d="M24 74 h120 a10 10 0 0 1 10 10 v44 h-130 Z"/>
 <path class="ln thin" d="M34 84 h22 v18 h-22 Z M64 84 h22 v18 h-22 Z M94 84 h22 v18 h-22 Z M124 84 h20 v28 h-20 Z"/>
@@ -499,13 +566,13 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
 <path class="ln" d="M204 40 c-8 -10 -10 -16 -10 -20 a10 10 0 0 1 20 0 c0 4 -2 10 -10 20 Z"/><circle class="ln thin" cx="204" cy="20" r="3"/>
 <path class="ln thin" d="M30 30 h60 v34 h-60 Z M38 56 v-8 M48 56 v-14 M58 56 v-6 M68 56 v-18 M78 56 v-10"/></g></svg><figcaption>booking to route: METransport</figcaption></figure>
     </li>
-    <li class="jr-item flip">
-      <div class="jr-text"><p class="jr-year">2026</p><h3 class="jr-title">Graduated!</h3><p class="jr-role">BS Computer Science, Minor in Economics</p><p class="jr-meta">May 2026, Purdue University</p><p>I finished my degree with a mix of code and business work behind me, from a regression study of 113 hospitals to a go-to-market case study for Clorox’s Glad brand.</p></div>
+    <li class="jr-item">
+      <div class="jr-text"><p class="jr-year">2026</p><h3 class="jr-title">Graduated!</h3><p class="jr-role">BS Computer Science, Minor in Economics</p><p class="jr-meta">May 2026, Purdue University</p><p>Four years, one degree and a portfolio that mixes code with business: a regression study of 113 hospitals, an A/B test on ~588K users, and a go-to-market plan for Clorox&rsquo;s Glad brand.</p></div>
       <span class="jr-dot" aria-hidden="true"></span>
       <figure class="jr-pic photo"><img src="assets/journey-grad.webp" alt="Ria in her graduation gown and gold stole on campus, with the Purdue bell tower behind her" width="760" height="686" loading="lazy"><figcaption>under the bell tower</figcaption></figure>
     </li>
-    <li class="jr-item">
-      <div class="jr-text"><p class="jr-year">Now<span class="jr-now">Current</span></p><h3 class="jr-title">Consulting at GyanSys</h3><p class="jr-role">Analytics Consultant, GyanSys Inc.</p><p class="jr-meta">Oct 2026 – Present, Carmel, IN</p><ul><li>Analyzed the support process for ~2,000 SAP IT tickets a month, wrote the use cases and built a working AI agent in 2 days with a live ServiceNow API integration in SAP Joule Studio. Tested across three scenarios, it sizes ~220 hours a month of potential savings.</li><li>Built cost scenarios (capacity, licensing, renewals) showing ~20% to ~40% savings; the CEO and C-suite adopted them into the post-acquisition pricing plan.</li><li>Led the licensing workstream and built the PowerPoint for a 10-business-day Power BI migration proposal shown to executives.</li></ul><p class="jr-stack">Tools: SAP Joule Studio, ServiceNow API, Excel, PowerPoint and Power BI</p></div>
+    <li class="jr-item flip">
+      <div class="jr-text"><p class="jr-year">Now<span class="jr-now">Current</span></p><h3 class="jr-title">Building AI agents</h3><p class="jr-role">Analytics Consultant, GyanSys Inc.</p><p class="jr-meta">Oct 2026 &ndash; Present, Carmel, IN</p><p>This is where agentic AI became my day job. I build agents in SAP Joule Studio, and I build the business case around them.</p><ul><li>My first agent tackles SAP IT support, about 2,000 tickets a month. I mapped how tickets move, wrote the use cases and had a working agent with a live ServiceNow API connection in two days. Across three test scenarios it points to ~220 hours a month of potential savings.</li><li>Cost scenarios I built (capacity, licensing, renewals), showing 20&ndash;40% savings, went into the leadership team&rsquo;s post-acquisition pricing plan.</li><li>I led the licensing workstream for a Power BI migration proposal and built the deck executives saw.</li></ul><p class="jr-stack">Tools: SAP Joule Studio, ServiceNow API, Excel, PowerPoint and Power BI</p></div>
       <span class="jr-dot" aria-hidden="true"></span>
       <figure class="jr-pic"><svg class="dd" viewBox="0 0 240 180" aria-hidden="true"><defs><filter id="rj4"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#rj4)"><path class="ln" d="M44 50 h120 v80 h-120 Z"/><path class="ln" d="M30 130 h148 l-10 14 h-128 Z"/>
 <path class="ln thin" d="M56 64 h56 a6 6 0 0 1 6 6 v10 a6 6 0 0 1 -6 6 h-46 l-10 8 v-8 a6 6 0 0 1 -6 -6 v-10 a6 6 0 0 1 6 -6 Z"/>
@@ -579,17 +646,17 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
   <p class="eyebrow">Toolbox</p>
   <h2 class="tb-h">What I <em>use</em>, and for what</h2>
   <div class="tb-wrap">
-    <div class="tb-groups"><div class="tb-group"><div class="tb-gh"><h3>Programming</h3><p>Writing the code behind analyses, tools and apps.</p></div><div class="tb-row"><button type="button" class="tool t-sky" data-cat="Programming" data-for="Analysis scripts, statistical tests and small tools, from loading raw data to the final number." data-use="A/B test statistics for Ad Impact, the quote reader and vendor scoring in bid-board, the SEC data pipeline for the MAC benchmark, and the whole ERD Grade Predictor." data-links="Ad Impact::projects/ad-impact/|bid-board::projects/bid-board/|MAC benchmark::projects/mac-lipstick/|ERD Grade Predictor::projects/erd-grader/"><span class="mono">Py</span><span class="nm">Python</span></button><button type="button" class="tool t-sky" data-cat="Programming" data-for="Joining, cleaning and summarizing data so every number traces back to a query." data-use="The METransport data model at MetLife (4 related tables and joins), and DuckDB queries with window functions and CTEs for the MAC benchmark." data-links="MAC benchmark::projects/mac-lipstick/"><span class="mono">SQL</span><span class="nm">SQL</span></button><button type="button" class="tool t-sky" data-cat="Programming" data-for="Interactive pages and tools that run in the browser with nothing to install." data-use="bid-board’s no-install web version, tested against the same cases as the Python code, and this website." data-links="bid-board::projects/bid-board/"><span class="mono">JS</span><span class="nm">JavaScript</span></button><button type="button" class="tool t-sky" data-cat="Programming" data-for="Low-level programming: memory, processes and how computers actually run code." data-use="Building a Unix shell and a C compiler from scratch at Purdue." data-links=""><span class="mono">C</span><span class="nm">C</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>Statistics & machine learning</h3><p>Testing whether a result is real, and building models that predict.</p></div><div class="tb-row"><button type="button" class="tool t-pink" data-cat="Statistics &amp; machine learning" data-for="Cleaning, reshaping and joining data before any analysis." data-use="Preparing ~588K users for the Ad Impact test and 113 hospitals for the SENIC study." data-links="Ad Impact::projects/ad-impact/|SENIC hospitals::https://riasaxena51.github.io/senic-hospital-analysis/"><span class="mono">Np</span><span class="nm">pandas &amp; NumPy</span></button><button type="button" class="tool t-pink" data-cat="Statistics &amp; machine learning" data-for="Hypothesis tests, confidence intervals, regression and ANOVA." data-use="The significance tests and logistic regression in Ad Impact, and the regression and ANOVA models in the SENIC study." data-links="Ad Impact::projects/ad-impact/|SENIC hospitals::https://riasaxena51.github.io/senic-hospital-analysis/"><span class="mono">St</span><span class="nm">SciPy &amp; statsmodels</span></button><button type="button" class="tool t-pink" data-cat="Statistics &amp; machine learning" data-for="Building and evaluating predictive models: splits, cross-validation and error metrics." data-use="Ridge regression, chosen by 5-fold cross-validation, that predicts ERD grades within 0.42 points of the TA." data-links="ERD Grade Predictor::projects/erd-grader/"><span class="mono">Sk</span><span class="nm">scikit-learn</span></button><button type="button" class="tool t-pink" data-cat="Statistics &amp; machine learning" data-for="Finding objects in images and reading the text inside them." data-use="The ERD Grade Predictor: a detector fine-tuned to find entities and relationships, then OCR to read their labels. On my CS 473 team I ran the training and wrote the OCR." data-links="ERD Grade Predictor::projects/erd-grader/"><span class="mono">Yo</span><span class="nm">YOLOv8 &amp; EasyOCR</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>BI & reporting</h3><p>Turning analysis into something a decision-maker can read in a minute.</p></div><div class="tb-row"><button type="button" class="tool t-butter" data-cat="BI &amp; reporting" data-for="KPI dashboards and reports on top of modeled data." data-use="KPI reports from my Fabric pricing and weather pipeline, and a Power BI migration proposal at GyanSys." data-links=""><span class="mono">BI</span><span class="nm">Power BI</span></button><button type="button" class="tool t-butter" data-cat="BI &amp; reporting" data-for="Interactive dashboards for comparing companies and trends." data-use="The beauty-company benchmark dashboard embedded in the MAC case study." data-links="MAC benchmark::projects/mac-lipstick/"><span class="mono">Tb</span><span class="nm">Tableau</span></button><button type="button" class="tool t-butter" data-cat="BI &amp; reporting" data-for="Financial models with live formulas, scenarios and VBA macros." data-use="The Glad four-year P&amp;L and 24-month S&amp;OP plan, the MAC convenience-entry model, and cost scenarios at GyanSys." data-links="Clorox Glad::projects/clorox-glad/|MAC benchmark::projects/mac-lipstick/"><span class="mono">Xl</span><span class="nm">Excel</span></button><button type="button" class="tool t-butter" data-cat="BI &amp; reporting" data-for="Executive decks that lead with the recommendation." data-use="The Power BI migration proposal at GyanSys and the Clorox Glad executive presentation." data-links="Clorox Glad::projects/clorox-glad/"><span class="mono">Pp</span><span class="nm">PowerPoint</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>Data engineering & cloud</h3><p>Getting data from its source into a shape analysts can trust.</p></div><div class="tb-row"><button type="button" class="tool t-sky" data-cat="Data engineering &amp; cloud" data-for="Lakehouse pipelines with Bronze, Silver and Gold layers." data-use="A pricing and weather pipeline with REST API ingestion (a GyanSys training project)." data-links=""><span class="mono">Fb</span><span class="nm">Microsoft Fabric</span></button><button type="button" class="tool t-sky" data-cat="Data engineering &amp; cloud" data-for="Transforming data at scale inside Fabric notebooks." data-use="Joining 559 pricing records with ~3,377 weather observations across 92 locations." data-links=""><span class="mono">Ps</span><span class="nm">PySpark</span></button><button type="button" class="tool t-sky" data-cat="Data engineering &amp; cloud" data-for="Fast SQL on local files, with no database server to set up." data-use="Loading SEC filings and running the benchmark queries for the MAC case study." data-links="MAC benchmark::projects/mac-lipstick/"><span class="mono">Dk</span><span class="nm">DuckDB</span></button><button type="button" class="tool t-sky" data-cat="Data engineering &amp; cloud" data-for="Core cloud data services and how they fit together." data-use="Microsoft Certified: Azure Data Fundamentals (DP-900)." data-links=""><span class="mono">Az</span><span class="nm">Azure</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>Apps, AI & delivery</h3><p>Shipping working tools, and using AI to get there faster.</p></div><div class="tb-row"><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="Building AI agents that act inside business systems." data-use="A working AI agent for ~2,000 monthly SAP IT tickets at GyanSys, built in 2 days." data-links=""><span class="mono">Jo</span><span class="nm">SAP Joule Studio</span></button><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="Connecting an agent to a live ticketing system." data-use="The live integration that let my SAP Joule agent read and update IT tickets." data-links=""><span class="mono">Sn</span><span class="nm">ServiceNow API</span></button><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="Full-stack web apps with role-based dashboards." data-use="METransport, MetLife’s internal booking system, with dashboards for 3 user roles." data-links=""><span class="mono">Ng</span><span class="nm">Angular &amp; ASP.NET</span></button><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="Quick Python web apps for non-technical users." data-use="bid-board’s optional upload screen." data-links="bid-board::projects/bid-board/"><span class="mono">Sl</span><span class="nm">Streamlit</span></button><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="AI-assisted coding to move faster on analysis and builds." data-use="Pre-sales and delivery work at GyanSys, and my own analysis projects." data-links=""><span class="mono">Cc</span><span class="nm">Claude Code &amp; Cursor</span></button><button type="button" class="tool t-pink" data-cat="Apps, AI &amp; delivery" data-for="Version control, automated tests on every push, and publishing." data-use="GitHub Actions for bid-board’s tests, and this website on GitHub Pages." data-links="bid-board::projects/bid-board/"><span class="mono">Gh</span><span class="nm">Git &amp; GitHub</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>Finance & strategy</h3><p>The business questions the tools are there to answer.</p></div><div class="tb-row"><button type="button" class="tool t-butter" data-cat="Finance &amp; strategy" data-for="Estimating how big a market is and which slice is winnable." data-use="Sizing a $463.6M Canadian market for the Glad case and the convenience-channel opportunity for MAC." data-links="Clorox Glad::projects/clorox-glad/|MAC benchmark::projects/mac-lipstick/"><span class="mono">TAM</span><span class="nm">Market sizing</span></button><button type="button" class="tool t-butter" data-cat="Finance &amp; strategy" data-for="Revenue, cost and profit under best, base and worst cases." data-use="The Glad four-year P&amp;L (profitable from Year 2), the MAC entry scenarios, and 20–40% savings scenarios at GyanSys." data-links="Clorox Glad::projects/clorox-glad/|MAC benchmark::projects/mac-lipstick/"><span class="mono">P&amp;L</span><span class="nm">P&amp;L &amp; scenario models</span></button><button type="button" class="tool t-butter" data-cat="Finance &amp; strategy" data-for="Matching supply to forecast demand month by month." data-use="A 24-month sales and operations plan for the Glad launch." data-links="Clorox Glad::projects/clorox-glad/"><span class="mono">S&amp;OP</span><span class="nm">S&amp;OP planning</span></button><button type="button" class="tool t-butter" data-cat="Finance &amp; strategy" data-for="Comparing companies on growth, margins and scale from public filings." data-use="Estée Lauder, e.l.f. and peers from SEC data in the MAC case study." data-links="MAC benchmark::projects/mac-lipstick/"><span class="mono">Bm</span><span class="nm">Benchmarking</span></button></div></div></div>
+    <div class="tb-groups"><div class="tb-group"><div class="tb-gh"><h3>Agentic AI & apps</h3><p>Building agents and tools that take work off people’s plates.</p></div><div class="tb-row"><button type="button" class="tool t-pink" data-cat="Agentic AI &amp; apps" data-for="Designing AI agents that read a request, decide what to do and act inside business systems." data-use="My SAP IT support agent at GyanSys: ~2,000 tickets a month, live ServiceNow connection, working in 2 days, ~220 hours a month of potential savings." data-links=""><span class="mono">Jo</span><span class="nm">SAP Joule Studio</span></button><button type="button" class="tool t-pink" data-cat="Agentic AI &amp; apps" data-for="Connecting an agent to a live ticketing system." data-use="The live integration that let my SAP Joule agent read and update IT tickets." data-links=""><span class="mono">Sn</span><span class="nm">ServiceNow API</span></button><button type="button" class="tool t-pink" data-cat="Agentic AI &amp; apps" data-for="Full-stack web apps with role-based dashboards." data-use="METransport, MetLife’s internal booking system, with dashboards for 3 user roles." data-links=""><span class="mono">Ng</span><span class="nm">Angular &amp; ASP.NET</span></button><button type="button" class="tool t-pink" data-cat="Agentic AI &amp; apps" data-for="Quick Python web apps for non-technical users." data-use="bid-board’s optional upload screen." data-links="bid-board::projects/bid-board/"><span class="mono">Sl</span><span class="nm">Streamlit</span></button><button type="button" class="tool t-pink" data-cat="Agentic AI &amp; apps" data-for="AI-assisted coding to move faster on analysis and builds." data-use="Pre-sales and delivery work at GyanSys, and my own analysis projects." data-links=""><span class="mono">Cc</span><span class="nm">Claude Code &amp; Cursor</span></button><button type="button" class="tool t-pink" data-cat="Agentic AI &amp; apps" data-for="Version control, automated tests on every push, and publishing." data-use="GitHub Actions for bid-board’s tests, and this website on GitHub Pages." data-links="bid-board::projects/bid-board/"><span class="mono">Gh</span><span class="nm">Git &amp; GitHub</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>Programming</h3><p>Writing the code behind analyses, tools and apps.</p></div><div class="tb-row"><button type="button" class="tool t-sky" data-cat="Programming" data-for="Analysis scripts, statistical tests and small tools, from loading raw data to the final number." data-use="A/B test statistics for Ad Impact, the quote reader and vendor scoring in bid-board, the SEC data pipeline for the MAC benchmark, and the whole ERD Grade Predictor." data-links="Ad Impact::projects/ad-impact/|bid-board::projects/bid-board/|MAC benchmark::projects/mac-lipstick/|ERD Grade Predictor::projects/erd-grader/"><span class="mono">Py</span><span class="nm">Python</span></button><button type="button" class="tool t-sky" data-cat="Programming" data-for="Joining, cleaning and summarizing data so every number traces back to a query." data-use="The METransport data model at MetLife (4 related tables and joins), and DuckDB queries with window functions and CTEs for the MAC benchmark." data-links="MAC benchmark::projects/mac-lipstick/"><span class="mono">SQL</span><span class="nm">SQL</span></button><button type="button" class="tool t-sky" data-cat="Programming" data-for="Interactive pages and tools that run in the browser with nothing to install." data-use="bid-board’s no-install web version, tested against the same cases as the Python code, and this website." data-links="bid-board::projects/bid-board/"><span class="mono">JS</span><span class="nm">JavaScript</span></button><button type="button" class="tool t-sky" data-cat="Programming" data-for="Low-level programming: memory, processes and how computers actually run code." data-use="Building a Unix shell and a C compiler from scratch at Purdue." data-links=""><span class="mono">C</span><span class="nm">C</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>Statistics & machine learning</h3><p>Testing whether a result is real, and building models that predict.</p></div><div class="tb-row"><button type="button" class="tool t-pink" data-cat="Statistics &amp; machine learning" data-for="Cleaning, reshaping and joining data before any analysis." data-use="Preparing ~588K users for the Ad Impact test and 113 hospitals for the SENIC study." data-links="Ad Impact::projects/ad-impact/|SENIC hospitals::https://riasaxena51.github.io/senic-hospital-analysis/"><span class="mono">Np</span><span class="nm">pandas &amp; NumPy</span></button><button type="button" class="tool t-pink" data-cat="Statistics &amp; machine learning" data-for="Hypothesis tests, confidence intervals, regression and ANOVA." data-use="The significance tests and logistic regression in Ad Impact, and the regression and ANOVA models in the SENIC study." data-links="Ad Impact::projects/ad-impact/|SENIC hospitals::https://riasaxena51.github.io/senic-hospital-analysis/"><span class="mono">St</span><span class="nm">SciPy &amp; statsmodels</span></button><button type="button" class="tool t-pink" data-cat="Statistics &amp; machine learning" data-for="Building and evaluating predictive models: splits, cross-validation and error metrics." data-use="Ridge regression, chosen by 5-fold cross-validation, that predicts ERD grades within 0.42 points of the TA." data-links="ERD Grade Predictor::projects/erd-grader/"><span class="mono">Sk</span><span class="nm">scikit-learn</span></button><button type="button" class="tool t-pink" data-cat="Statistics &amp; machine learning" data-for="Finding objects in images and reading the text inside them." data-use="The ERD Grade Predictor: a detector fine-tuned to find entities and relationships, then OCR to read their labels. On my CS 473 team I ran the training and wrote the OCR." data-links="ERD Grade Predictor::projects/erd-grader/"><span class="mono">Yo</span><span class="nm">YOLOv8 &amp; EasyOCR</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>BI & reporting</h3><p>Turning analysis into something a decision-maker can read in a minute.</p></div><div class="tb-row"><button type="button" class="tool t-butter" data-cat="BI &amp; reporting" data-for="KPI dashboards and reports on top of modeled data." data-use="KPI reports from my Fabric pricing and weather pipeline, and a Power BI migration proposal at GyanSys." data-links=""><span class="mono">BI</span><span class="nm">Power BI</span></button><button type="button" class="tool t-butter" data-cat="BI &amp; reporting" data-for="Interactive dashboards for comparing companies and trends." data-use="The beauty-company benchmark dashboard embedded in the MAC case study." data-links="MAC benchmark::projects/mac-lipstick/"><span class="mono">Tb</span><span class="nm">Tableau</span></button><button type="button" class="tool t-butter" data-cat="BI &amp; reporting" data-for="Financial models with live formulas, scenarios and VBA macros." data-use="The Glad four-year P&amp;L and 24-month S&amp;OP plan, the MAC convenience-entry model, and cost scenarios at GyanSys." data-links="Clorox Glad::projects/clorox-glad/|MAC benchmark::projects/mac-lipstick/"><span class="mono">Xl</span><span class="nm">Excel</span></button><button type="button" class="tool t-butter" data-cat="BI &amp; reporting" data-for="Executive decks that lead with the recommendation." data-use="The Power BI migration proposal at GyanSys and the Clorox Glad executive presentation." data-links="Clorox Glad::projects/clorox-glad/"><span class="mono">Pp</span><span class="nm">PowerPoint</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>Data engineering & cloud</h3><p>Getting data from its source into a shape analysts can trust.</p></div><div class="tb-row"><button type="button" class="tool t-sky" data-cat="Data engineering &amp; cloud" data-for="Lakehouse pipelines with Bronze, Silver and Gold layers." data-use="A pricing and weather pipeline with REST API ingestion (a GyanSys training project)." data-links=""><span class="mono">Fb</span><span class="nm">Microsoft Fabric</span></button><button type="button" class="tool t-sky" data-cat="Data engineering &amp; cloud" data-for="Transforming data at scale inside Fabric notebooks." data-use="Joining 559 pricing records with ~3,377 weather observations across 92 locations." data-links=""><span class="mono">Ps</span><span class="nm">PySpark</span></button><button type="button" class="tool t-sky" data-cat="Data engineering &amp; cloud" data-for="Fast SQL on local files, with no database server to set up." data-use="Loading SEC filings and running the benchmark queries for the MAC case study." data-links="MAC benchmark::projects/mac-lipstick/"><span class="mono">Dk</span><span class="nm">DuckDB</span></button><button type="button" class="tool t-sky" data-cat="Data engineering &amp; cloud" data-for="Core cloud data services and how they fit together." data-use="Microsoft Certified: Azure Data Fundamentals (DP-900)." data-links=""><span class="mono">Az</span><span class="nm">Azure</span></button></div></div><div class="tb-group"><div class="tb-gh"><h3>Finance & strategy</h3><p>The business questions the tools are there to answer.</p></div><div class="tb-row"><button type="button" class="tool t-butter" data-cat="Finance &amp; strategy" data-for="Estimating how big a market is and which slice is winnable." data-use="Sizing a $463.6M Canadian market for the Glad case and the convenience-channel opportunity for MAC." data-links="Clorox Glad::projects/clorox-glad/|MAC benchmark::projects/mac-lipstick/"><span class="mono">TAM</span><span class="nm">Market sizing</span></button><button type="button" class="tool t-butter" data-cat="Finance &amp; strategy" data-for="Revenue, cost and profit under best, base and worst cases." data-use="The Glad four-year P&amp;L (profitable from Year 2), the MAC entry scenarios, and 20–40% savings scenarios at GyanSys." data-links="Clorox Glad::projects/clorox-glad/|MAC benchmark::projects/mac-lipstick/"><span class="mono">P&amp;L</span><span class="nm">P&amp;L &amp; scenario models</span></button><button type="button" class="tool t-butter" data-cat="Finance &amp; strategy" data-for="Matching supply to forecast demand month by month." data-use="A 24-month sales and operations plan for the Glad launch." data-links="Clorox Glad::projects/clorox-glad/"><span class="mono">S&amp;OP</span><span class="nm">S&amp;OP planning</span></button><button type="button" class="tool t-butter" data-cat="Finance &amp; strategy" data-for="Comparing companies on growth, margins and scale from public filings." data-use="Estée Lauder, e.l.f. and peers from SEC data in the MAC case study." data-links="MAC benchmark::projects/mac-lipstick/"><span class="mono">Bm</span><span class="nm">Benchmarking</span></button></div></div></div>
     <aside class="tb-card" aria-live="polite"><p class="tb-hint">hover or tap a tool</p><p class="tb-cat"></p><h3 class="tb-name"></h3><p class="tb-lbl">What it’s for</p><p class="tb-for"></p><p class="tb-lbl">Where I’ve used it</p><p class="tb-use"></p><p class="tb-links"></p></aside>
   </div>
 </div></section>
 
 
 <section class="dance" id="dance"><div class="in">
-  <h2 class="otc-h">Off the <em>clock</em></h2>
-  <p class="otc-lede">Dance, leading teams and giving back: the parts of my week that don&rsquo;t fit on a timesheet.</p>
+  <div class="otc-head"><h2 class="otc-h">Off the <em>clock</em></h2></div>
+  <p class="otc-lede">What I love outside of work: dancing, leading teams, and the people I&rsquo;ve met along the way.</p>
 
-  <div class="tabs otc-tabs" role="tablist" aria-label="Off the clock">
+  <div class="tabs otc-tabs" role="tablist" aria-label="Off the clock"><span class="otc-ink" aria-hidden="true"></span>
     <button type="button" role="tab" id="t-dance" aria-controls="p-dance" aria-selected="true">Dance</button>
     <button type="button" role="tab" id="t-lead" aria-controls="p-lead" aria-selected="false" tabindex="-1">Leadership</button>
     <button type="button" role="tab" id="t-eir" aria-controls="p-eir" aria-selected="false" tabindex="-1">Executive in Residence</button>
@@ -598,43 +665,69 @@ footer{text-align:center;font-size:13px;color:var(--ink-2);padding:0 0 40px}
   
   <div class="grid">
   <div class="txt">
-    <p>When I&rsquo;m not in a spreadsheet, I&rsquo;m usually dancing. I compete with Purdue Raas, a nationally competitive team that performs raas, the Gujarati folk dance with dandiya sticks.</p>
+    <h3 class="dance-h">Kathak, then raas</h3>
+    <p>I started learning Kathak, one of India&rsquo;s classical dance forms, when I was seven. Weekly classes turned into years of practice, and those years turned into a Bachelor of Arts in Kathak. It&rsquo;s a style built on precise footwork, rhythm and storytelling, and it taught me patience and discipline long before school or work did.</p>
+    <p>At Purdue I found a completely different side of dance with Purdue Raas, a nationally competitive team that performs raas, the Gujarati folk dance with dandiya sticks. Going from solo classical training to a fast, high-energy team dance meant learning to move as one of many, and our team went on to finish runner-up at the RAS National Championship.</p>
     <p>I was also featured as a dancer in an artist&rsquo;s music video on YouTube.</p>
   </div>
   <figure class="polaroid" style="margin:0">
     <iframe src="https://www.youtube-nocookie.com/embed/96QJRF4FGoU" title="Music video featuring Ria Saxena as a dancer" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-    <figcaption class="cap">that&rsquo;s me dancing &middot; <a href="https://www.youtube.com/watch?v=96QJRF4FGoU">watch on YouTube</a></figcaption>
+    <figcaption class="cap"><a href="https://www.youtube.com/watch?v=96QJRF4FGoU">Watch on YouTube</a></figcaption>
   </figure>
 </div>
   <div class="gallery">
-    <figure class="wide"><img src="assets/dance/stage-purple.webp" alt="Ria mid-spin on stage in a red and purple chaniya choli with Purdue Raas" loading="lazy" style="object-position:40% 40%"><figcaption>on stage with Purdue Raas</figcaption></figure>
-    <figure class="wide"><img src="assets/dance/team.webp" alt="The Purdue Raas team posing at the Purdue engineering fountain" loading="lazy" style="object-position:50% 70%"><figcaption>the Purdue Raas family</figcaption></figure>
-    <figure class="tall"><img src="assets/dance/rooftop.webp" alt="Ria posing in a red, green and cream costume on a rooftop in Chicago" loading="lazy" style="object-position:50% 35%"><figcaption>competition day in Chicago</figcaption></figure>
-    <figure class="tall"><img src="assets/dance/stage-teal.webp" alt="Ria smiling mid-turn on stage in an orange and teal costume" loading="lazy" style="object-position:50% 40%"><figcaption>mid-spin, mid-smile</figcaption></figure>
-    <figure class="tall"><img src="assets/dance/trophy.webp" alt="Ria holding a trophy outside the Harris Theater in Chicago at night" loading="lazy" style="object-position:50% 50%"><figcaption>bringing home the trophy</figcaption></figure>
+    <figure class="wide"><img src="assets/dance/stage-purple.webp" alt="Ria mid-spin on stage in a red and purple chaniya choli with Purdue Raas" loading="lazy" style="object-position:40% 40%"><figcaption>On stage with Purdue Raas</figcaption></figure>
+    <figure class="wide"><img src="assets/dance/team.webp" alt="The Purdue Raas team posing at the Purdue engineering fountain" loading="lazy" style="object-position:50% 70%"><figcaption>The Purdue Raas team</figcaption></figure>
+    <figure class="tall"><img src="assets/dance/rooftop.webp" alt="Ria posing in a red, green and cream costume on a rooftop in Chicago" loading="lazy" style="object-position:50% 35%"><figcaption>Competition day, Chicago</figcaption></figure>
+    <figure class="tall"><img src="assets/dance/stage-teal.webp" alt="Ria smiling mid-turn on stage in an orange and teal costume" loading="lazy" style="object-position:50% 40%"><figcaption>Performing with Raas</figcaption></figure>
+    <figure class="tall"><img src="assets/dance/trophy.webp" alt="Ria holding a trophy outside the Harris Theater in Chicago at night" loading="lazy" style="object-position:50% 50%"><figcaption>National runner-up</figcaption></figure>
   </div>
   </div>
   <div class="otc-panel" role="tabpanel" id="p-lead" aria-labelledby="t-lead" hidden>
-  <div class="lead-grid">
-    <article class="lead-card"><p class="lead-org">Purdue Raas Dance Team</p><h4>Treasurer &amp; Logistics Chair</h4><p>Managed the team&rsquo;s budget and fundraising, and planned competition logistics: transport, hotels and lodging, and team rosters. The team finished runner-up at the RAS National Championship.</p></article>
-    <article class="lead-card"><p class="lead-org">Purdue University</p><h4>Mentor</h4><p>Mentored freshmen and sophomores as they found their footing at Purdue, working with Purdue executives on their career development.</p></article>
-    <article class="lead-card"><p class="lead-org">Teach for India</p><h4>Educational Tutor</h4><p>Tutored underserved students in CBSE mathematics, tracking each student&rsquo;s progress, and contributed to a 10% increase in attendance.</p></article>
+  <div class="stories">
+    <article class="story">
+      <figure class="osnap"><svg class="dd" viewBox="0 0 240 180" aria-hidden="true"><defs><filter id="ro11"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="11"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#ro11)"><path class="ln" d="M64 146 L176 40"/><path class="ln" d="M176 146 L64 40"/>
+<path class="ln gold" d="M74 52 l10 -10 M166 52 l-10 -10 M70 130 l10 10 M170 130 l-10 10"/><circle class="ln gold" cx="120" cy="93" r="5"/>
+<path class="ln thin gold" d="M70 40 l6 6 M168 40 l-6 6 M120 14 v8 M92 26 l4 6 M148 26 l-4 6"/>
+<path class="ln thin" d="M30 164 h180"/><path class="ln thin" d="M44 98 q14 -18 28 0 M168 98 q14 -18 28 0"/></g></svg></figure>
+      <div class="st-txt"><p class="st-kicker">Purdue Raas Dance Team</p><h4>Treasurer &amp; Logistics Chair</h4><p>I ran our budget and fundraising, and planned every competition trip. Buses, hotels, rooming lists, rosters, all of it.</p><div class="st-stat"><b>2nd</b><span>at the RAS National Championship</span></div></div>
+    </article>
+    <article class="story flip">
+      <figure class="osnap"><img src="assets/eir/mentor.webp" alt="Ria with her mentee and Patrick Mosher" loading="lazy"><figcaption>With my mentee and Patrick Mosher</figcaption></figure>
+      <div class="st-txt"><p class="st-kicker">Purdue University &middot; Executive in Residence</p><h4>Mentor</h4><p>I mentored freshmen and sophomores through their first years at Purdue, working alongside Purdue executives. As a Professional Mentor I also co-led sessions on executive communication, LinkedIn branding and telling your story in interviews.</p><div class="st-stat"><b>20</b><span>students in the sessions I co-led</span></div></div>
+    </article>
+    <article class="story">
+      <figure class="osnap"><svg class="dd" viewBox="0 0 240 180" aria-hidden="true"><defs><filter id="ro12"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="12"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#ro12)"><path class="ln" d="M30 30 h180 v100 h-180 Z"/><path class="ln thin" d="M38 38 h164 v84 h-164 Z"/>
+<path class="ln" d="M56 64 h14 M63 57 v14 M84 64 h14 M120 58 h12 M120 68 h12 M146 63 h14"/>
+<path class="ln gold" d="M60 100 l10 -12 l12 8 l14 -18 l14 6 l16 -16"/>
+<path class="ln" d="M70 130 l-14 30 M170 130 l14 30"/><path class="ln thin" d="M150 140 h40 v6 h-40 Z"/></g></svg></figure>
+      <div class="st-txt"><p class="st-kicker">Teach for India</p><h4>Educational Tutor</h4><p>I tutored kids from underserved communities in CBSE math and kept progress trackers so I knew exactly who needed help with what.</p><div class="st-stat"><b>+10%</b><span>attendance while I was tutoring</span></div></div>
+    </article>
   </div>
   </div>
   <div class="otc-panel" role="tabpanel" id="p-eir" aria-labelledby="t-eir" hidden>
-  <div class="eir">
-    <p class="lead-org">Executive in Residence Learning Community, Purdue</p>
-    <h4>Professional Mentor</h4>
-    <p>Co-led programming for 20 students on executive communication, LinkedIn branding and interview storytelling.</p>
+  <p class="eir-intro">EiR brings executives to Purdue. I started out learning from them and ended up hosting them.</p>
+  <div class="stories">
+    <article class="story">
+      <figure class="osnap"><img src="assets/eir/dinner.webp" alt="Students gathered with Purdue President Mung Chiang at the presidential dinner, Ria standing at the right" loading="lazy" style="object-position:60% 30%"><figcaption>Presidential dinner</figcaption></figure>
+      <div class="st-txt"><p class="st-kicker">Presidential dinner</p><h4>A seat at the table</h4><p>I got to represent my student org at dinner with Purdue President Mung Chiang. We talked about what student groups really do for people here. For a lot of us, they&rsquo;re where we found our friends and our footing.</p></div>
+    </article>
+    <article class="story flip">
+      <figure class="osnap"><div class="stack"><img src="assets/eir/chicago.webp" alt="Purdue students around a table during a personal branding workshop at Fortress Consulting Services in Chicago" loading="lazy"><img src="assets/eir/fortress.webp" alt="The Fortress Consulting Services lobby in Chicago" loading="lazy" class="back"></div><figcaption>Fortress Consulting, Chicago</figcaption></figure>
+      <div class="st-txt"><p class="st-kicker">Chicago &middot; Fortress Consulting Services</p><h4>Learning to tell my story</h4><p>EiR took us to Chicago for personal branding workshops with Fortress Consulting Services. We worked on how to present ourselves and talk about our experience with confidence.</p><p>We also met executives from all kinds of industries and heard how their careers actually played out.</p></div>
+    </article>
+    <article class="story">
+      <figure class="osnap"><img src="assets/eir/coffee.webp" alt="Students talking with a visiting executive over coffee at an Executive in Residence coffee chat" loading="lazy"><figcaption>EiR coffee chat</figcaption></figure>
+      <div class="st-txt"><p class="st-kicker">Coffee chats and campus visits</p><h4>Hosting executives at Purdue</h4><p>At executive coffee chats, a small group of students could sit down with visiting executives and ask about their careers and industries.</p><p>When executives came to campus, I&rsquo;d show them around Purdue and be their go-to person for the visit. It made me a lot more comfortable talking with senior leaders.</p></div>
+    </article>
   </div>
   </div>
-</div>
 </div></section>
 
 <section class="band"><div class="in">
   <h2 style="margin-bottom:44px">You might need me <em>if your team...</em></h2>
   <div class="notes">
-    <div class="card"><p>&ldquo;has a spreadsheet but needs a decision&rdquo;</p><small>Strategy, FP&amp;A and business analytics teams</small></div>
+    <div class="card"><p>&ldquo;wants AI agents that do real work, not demos&rdquo;</p><small>SAP, IT service and AI automation teams</small></div>
     <div class="card"><p>&ldquo;wants to know if it worked, not just that sales went up&rdquo;</p><small>Marketing analytics, growth and experimentation teams</small></div>
     <div class="card"><p>&ldquo;has the data but no dashboard anyone trusts&rdquo;</p><small>BI, reporting and data teams</small></div>
     <div class="card"><p>&ldquo;needs a forecast it can plan supply and budget around&rdquo;</p><small>S&amp;OP, demand planning and FP&amp;A teams</small></div>
