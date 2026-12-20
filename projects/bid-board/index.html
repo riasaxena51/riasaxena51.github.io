@@ -82,6 +82,7 @@ h2[id]{scroll-margin-top:72px}
     </div>
     <p class="small">An illustration of the pattern in the sample data, not real prices.</p>
     <p>On the sample data (fictional vendors), <b>Northwind is cheapest over 12 months but CedarML is cheapest over 36</b>, because ongoing fees dominate over time. The comparison window changes the answer.</p>
+    <p>The third vendor is the case I cared most about. If a missing fee is read as $0, that vendor looks cheapest for the wrong reason. A $0 fee means the vendor doesn't charge it; a missing one means we don't know. So the tool makes incomplete quotes visible instead of letting them quietly win.</p>
   </div>
 </section>
 
@@ -94,6 +95,7 @@ h2[id]{scroll-margin-top:72px}
       <div class="step"><h3>Score and rank</h3>50% cost, 30% speed, 20% support by default. Change the weights with a flag or the sliders.</div>
       <div class="step"><h3>Flag what's missing</h3>A missing fee marks the vendor incomplete instead of scoring it as $0, and long commitments get flagged for a human to check.</div>
     </div>
+    <p>The 50/30/20 weights are a business call, not science. They put cost first without ignoring the rest, and a team that cares more about speed or support should change them. The sliders are there so you can see how much the ranking depends on that choice.</p>
     <div class="term" role="img" aria-label="Command-line examples">
       <span class="c"># compare a folder of quotes over 36 months</span><br>python compare.py quotes 36<br>
       <span class="c"># weight speed most heavily: cost, speed, support</span><br>python compare.py quotes --weights 10,80,10<br>
@@ -112,7 +114,7 @@ h2[id]{scroll-margin-top:72px}
       <div><h3>Checked on every push</h3><p>GitHub Actions runs the tests on Python 3.10 to 3.13, lints with ruff, and tests the web version on Node 20.</p></div>
       <div><h3>AI with a safety net</h3><p>An optional Claude mode reads messy free-form quotes. Its answer is checked for valid JSON, correct types and no negatives; if it fails or times out, the rule-based parser takes over.</p></div>
       <div><h3>Bad input doesn't crash it</h3><p>A bad CSV row is reported by row number and skipped while the rest load. Clear exit codes tell a script whether the run worked.</p></div>
-      <div><h3>Three ways to use it</h3><p>A command-line tool with JSON output, an optional Streamlit app, and a no-install web version on GitHub Pages.</p></div>
+      <div><h3>Three ways to use it</h3><p>A command-line tool with JSON output, an optional Streamlit app, and a no-install web version on GitHub Pages, for people who won't run Python.</p></div>
     </div>
   </div>
 </section>
@@ -120,6 +122,7 @@ h2[id]{scroll-margin-top:72px}
 <section>
   <div class="in">
     <div class="btns" style="margin-top:0"><a class="btn solid" href="https://riasaxena51.github.io/bid-board/">Try the live tool</a><a class="btn" href="https://github.com/riasaxena51/bid-board">See the code on GitHub</a></div>
+    <p>Next I'd make every score explain itself, showing how much came from cost, speed and support, and test the weights against different teams' priorities with more realistic quotes.</p>
     <p class="small">I wrote the requirements, chose the scoring approach, and tested the output by hand; the code was written with an AI coding assistant.</p>
   </div>
 </section>
