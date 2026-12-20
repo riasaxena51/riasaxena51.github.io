@@ -171,6 +171,7 @@ h2[id]{scroll-margin-top:72px}
     <h2 id="market">Defining the market</h2>
     <p class="lead">We focused on high-end lipstick, the premium slice of the lipstick industry where MAC competes for shoppers who want professional-quality products. The global lipstick market was worth about $9.5B in 2024 and is forecast to reach $15.2B by 2034 (Global Market Insights, 2025).</p>
     <p>Three things drive that growth: more shoppers are willing to pay for premium, demand for organic and eco-friendly formulas is rising, and social media, beauty influencers and online shopping steer buyers to brands like MAC.</p>
+    <p>Different reports gave different market sizes and growth rates, often because they measured different years, regions or product lines, so I checked what each figure covered before using it. A big market was only the starting point; the real question was which parts of it were growing.</p>
     <div class="two">
       <div class="a"><h3>Channels</h3>MAC sells directly and through authorized retailers such as Ulta and Sephora. Direct online sales have grown since COVID.</div>
       <div class="b"><h3>Technology</h3>Formulas are moving toward natural, eco-friendly ingredients, and AI virtual try-on lets online shoppers match shades at home.</div>
@@ -200,7 +201,7 @@ h2[id]{scroll-margin-top:72px}
 <section>
   <div class="in">
     <h2 id="rivals">How MAC compares with its rivals</h2>
-    <p class="lead">We compared MAC's parent company with the parents of two close competitors, using trailing-twelve-month figures from Yahoo Finance.</p>
+    <p class="lead">We compared MAC's parent company with the parents of two close competitors, using trailing-twelve-month figures from Yahoo Finance. I picked companies that actually compete with MAC in lipstick, not just anyone in beauty.</p>
     <div class="comp" role="table" aria-label="Revenue growth since 2023 and EBIT margin by company">
       <div class="comp-grid">
         <span class="h" role="columnheader">Company</span><span class="h" role="columnheader">Revenue growth since 2023</span><span class="h" role="columnheader">EBIT margin</span>
@@ -233,7 +234,7 @@ h2[id]{scroll-margin-top:72px}
 <section class="verdict">
   <div class="in">
     <h2 id="findings">What the research says</h2>
-    <p>Category growth alone won't fix MAC's numbers. Its parent is shrinking and losing money at the operating level while its rivals grow. The growth in lipstick is in liquid formats, matte finishes and online channels, so those are where MAC would need to win.</p>
+    <p>Category growth alone won't fix MAC's numbers. Its parent is shrinking and losing money at the operating level while its rivals grow. The growth in lipstick is in liquid formats, matte finishes and online channels, so those are where MAC would need to win. I also looked past revenue to operating margins, since a company can grow sales and still earn less from them.</p>
   </div>
 </section>
 
@@ -279,7 +280,7 @@ h2[id]{scroll-margin-top:72px}
 <section>
   <div class="in">
     <h2 id="financials">What the financials say</h2>
-    <p class="lead">I pulled every company&rsquo;s annual 10-K figures from the SEC&rsquo;s XBRL data, loaded them into DuckDB, and wrote SQL to clean, de-duplicate and compare them. Latest fiscal year for each company:</p>
+    <p class="lead">I pulled every company&rsquo;s annual 10-K figures from the SEC&rsquo;s XBRL data, loaded them into DuckDB, and wrote SQL to clean, de-duplicate and compare them. Yahoo Finance summaries were easier, but filings are the official numbers, so the extra cleanup was worth it. Latest fiscal year for each company:</p>
     <div class="scroll"><table>
       <thead><tr><th>Company</th><th>Revenue</th><th>3-yr revenue growth / yr</th><th>Gross margin</th><th>Operating margin</th><th>Advertising % of sales</th></tr></thead>
       <tbody><tr><td>Target<span class="sub2">Mass retailer</span></td><td>$104.78B</td><td class="neg">-1.3%</td><td>27.9%</td><td>4.9%</td><td>1.4%</td></tr><tr><td>Estée Lauder<span class="sub2">MAC’s parent, prestige</span></td><td>$15.05B</td><td class="neg">-1.8%</td><td>75.5%</td><td>5.2%</td><td>–</td></tr><tr><td>Ulta Beauty<span class="sub2">Beauty retailer</span></td><td>$12.39B</td><td>6.7%</td><td>39.1%</td><td>12.4%</td><td>4.0%</td></tr><tr><td>Coty<span class="sub2">Mass and prestige</span></td><td>$5.81B</td><td>1.5%</td><td>62.9%</td><td class="neg">-1.4%</td><td>27.7%</td></tr><tr><td>e.l.f. Beauty<span class="sub2">Mass-price makeup</span></td><td>$1.64B</td><td>41.4%</td><td>70.7%</td><td>4.5%</td><td>22.1%</td></tr></tbody></table></div>
@@ -349,6 +350,7 @@ ORDER BY m.revenue_musd DESC;</pre></div>
     <h2 id="recommendation">My recommendation</h2>
     <p>Don&rsquo;t roll MAC out across convenience stores. The money is small next to Estée Lauder&rsquo;s size, the base case only pays back in Year 2, and a $25 prestige lipstick next to gas-station sundries works against the brand image that justifies its price.</p>
     <p>If MAC wants to test the idea, run a small pilot in airport and city-center stores, where travelers and commuters overlap with its buyers. Set a clear go/no-go bar: at least one lipstick per store per week by month six. A cheaper mini format would be worth testing at the same time.</p>
+    <p>An earlier draft assumed 15% growth in Year 1. I couldn't trace it to a source, so I dropped it and built the model around scenarios instead of one forecast.</p>
   </div>
 </section>
 
