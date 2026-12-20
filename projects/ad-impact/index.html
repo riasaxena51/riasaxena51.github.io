@@ -79,6 +79,7 @@ h2[id]{scroll-margin-top:72px}
   <div class="l">
     <h2 id="answer">The answer</h2>
     <p>Users who saw ads bought <b>43% more often</b> than users who saw a public service announcement instead. That's about <b>4,300 extra purchases</b> the ads can be credited with.</p>
+    <p>I report the lift two ways on purpose. 43% sounds big, but the actual gap is 0.77 percentage points (2.55% vs 1.79%). Both are true, and showing only the 43% would oversell what the ads did.</p>
     <p>The lift held after adjusting for how many ads each user saw and the day and hour they saw them (odds ratio 1.48, 95% interval 1.34 to 1.64).</p>
   </div>
   <div class="r">
@@ -92,19 +93,20 @@ h2[id]{scroll-margin-top:72px}
 <section>
   <div class="in">
     <h2 id="setup">Two groups, one question</h2>
-    <p class="lead">Most users saw real ads. A small control group saw a public service announcement (PSA) in the same ad slots instead. Comparing the two shows what the ads added.</p>
+    <p class="lead">Most users saw real ads. A small control group saw a public service announcement (PSA) in the same ad slots instead. Comparing the two shows what the ads added. Because the control group saw a PSA rather than nothing, both groups had an ad in the same spot, which is what makes the comparison fair.</p>
     <div class="groups">
       <div class="g"><h3>Saw a PSA (control)</h3><p class="rate">1.79%</p><p class="small">420 of 23,524 users bought</p></div>
       <div class="g ads"><h3>Saw ads (treatment)</h3><p class="rate">2.55%</p><p class="small">14,423 of 564,577 users bought</p></div>
     </div>
     <figure><img src="img/conversion_by_group.png" alt="Bar chart: conversion rate 1.79% for the PSA control group and 2.55% for the ads group" loading="lazy"><figcaption>Conversion rate by group, from the analysis notebook.</figcaption></figure>
+    <p>The control group is only about 4% of users, so I compared rates rather than purchase counts, and put a 95% interval on the difference instead of treating 0.77 points as exact.</p>
   </div>
 </section>
 
 <section style="background:var(--paper)">
   <div class="in">
     <h2 id="daily-lift">Does the lift hold every day?</h2>
-    <p class="lead">Ads came out ahead on all seven days, most clearly early in the week. On Thursday and Sunday the 95% intervals include zero, so those two days alone can't confirm a lift.</p>
+    <p class="lead">Ads came out ahead on all seven days, most clearly early in the week. On Thursday and Sunday the 95% intervals include zero, so those two days alone can't confirm a lift. I kept them in rather than showing only the clean days, because the overall average hides them.</p>
     <div class="scroll"><table>
       <thead><tr><th>Day</th><th>PSA rate</th><th>Ads rate</th><th>Difference (pts)</th><th>95% interval</th><th>p-value</th></tr></thead>
       <tbody>
@@ -121,6 +123,7 @@ h2[id]{scroll-margin-top:72px}
       <figure><img src="img/lift_by_day.png" alt="Chart of conversion lift by day of week with 95% intervals" loading="lazy"><figcaption>Lift by day, with 95% intervals.</figcaption></figure>
       <figure><img src="img/dose_response.png" alt="Chart of conversion rate rising with the number of ads seen" loading="lazy"><figcaption>Conversion by number of ads seen: about 0.3% for 1 to 5 ads, about 17% for more than 100.</figcaption></figure>
     </div>
+    <p>The 17% is tempting to read as "more ads, more sales", but I don't. Heavy users of the site see more ads and were probably more likely to buy anyway. Next I'd study exposure, user behavior and day patterns together, keeping what this test supports separate from what would need a new test.</p>
   </div>
 </section>
 
